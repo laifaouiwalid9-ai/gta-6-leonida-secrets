@@ -1,6 +1,6 @@
 //@@sync
 /* ---------- مزامنة التقدم بين الهاتف والحاسوب (خاصة بصاحب التطبيق وحده) ---------- */
-const SK = ['done', 'fav', 'st', 'up', 'lv', 'ls', 'ch0', 'gl', 'gs', 'wr', 'wo', 'ev', 'pad', 'gv', 'tb', 'tp', 'tn', 'tw', 'sort', 'night', 'cp', 'lt', 'end', 'all'], MAPS = ['done', 'fav', 'st', 'up', 'lv', 'ls', 'ch0', 'gl', 'gs', 'wr', 'wo', 'ev', 'tw'];
+const SK = ['done', 'fav', 'st', 'up', 'lv', 'ls', 'ch0', 'gl', 'gs', 'wr', 'wo', 'ev', 'pad', 'gv', 'tb', 'tp', 'tn', 'tw', 'sort', 'night', 'cp', 'lt', 'end', 'all', 'sv', 'sva'], MAPS = ['done', 'fav', 'st', 'up', 'lv', 'ls', 'ch0', 'gl', 'gs', 'wr', 'wo', 'ev', 'tw'];
 const Sync = {
   ref: null, got: 0, busy: 0, again: 0, t: 0, st: '', j: '',
   pick() { const o = {}; SK.forEach(k => { if (S[k] !== undefined) o[k] = S[k]; }); o.st = Object.fromEntries(Object.entries(S.st || {}).filter(([, v]) => Object.keys(v).length)); return o; },
@@ -35,13 +35,11 @@ const Sync = {
 /* ---------- برنامج الحاسوب ---------- */
 const Desk = {
   d: null, st: '', app: 0,
-  icon() {
-    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), l = g.createLinearGradient(0, 0, 0, 256); [[0, '#1f6a50'], [.5, '#0f4131'], [1, '#071512']].forEach(([a, b]) => l.addColorStop(a, b)); g.beginPath(); g.roundRect ? g.roundRect(8, 8, 240, 240, 54) : g.rect(8, 8, 240, 240); g.clip(); g.fillStyle = l; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#e9bf78'; g.lineWidth = 3; for (let i = 0; i <= 14; i++) { const a = Math.PI + i * Math.PI / 14; g.beginPath(); g.moveTo(128 + Math.cos(a) * 58, 186 + Math.sin(a) * 58); g.lineTo(128 + Math.cos(a) * 170, 186 + Math.sin(a) * 170); g.stroke(); } g.fillStyle = '#071512'; g.fillRect(0, 186, 256, 70); g.fillStyle = '#e9bf78'; g.fillRect(0, 184, 256, 4); g.lineWidth = 8; g.strokeRect(16, 16, 224, 224);
-    g.font = '400 118px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = '#071512'; g.strokeText('VI', 128, 168); const m = g.createLinearGradient(0, 70, 0, 170); m.addColorStop(0, '#fff6dc'); m.addColorStop(.6, '#e9bf78'); m.addColorStop(1, '#b57e3a'); g.fillStyle = m; g.fillText('VI', 128, 168); g.font = '700 40px "Reem Kufi", "IBM Plex Sans Arabic", sans-serif'; g.fillStyle = '#e9bf78'; g.fillText('أسرار', 128, 230); return c.toDataURL('image/png');
-  },
+  /* الأيقونة: icon/icon.py يرسمها */
+  async icon() { const b = await (await fetch('img/icon.png')).blob(); return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); }); },
   async start() {
     if (!window.claude?.use) return; try { this.d = await window.claude.use('desktop'); } catch (e) {} if (!this.d) return;
-    if (this.d.fs) { this.app = 1; try { await document.fonts.load('400 118px Anton', 'VI'); await this.d.app.dock.setIcon(this.icon()); } catch (e) {} }
+    if (this.d.fs) { this.app = 1; try { await this.d.app.dock.setIcon(await this.icon()); } catch (e) {} }
     try { this.st = await this.d.install.state(); } catch (e) {} this.show();
   },
   box() { return this.app || !['available', 'installed'].includes(this.st) ? '' : `<div class="dskb">${ic('full')}<div><h3>${this.st === 'installed' ? 'التطبيق مثبت على هذا الحاسوب' : 'ثبّته كبرنامج على حاسوبك'}</h3><p>نافذة وأيقونة خاصة به، وتقدمك ينتقل معك.</p></div><button class="btn hot sm" data-desk>${this.st === 'installed' ? 'افتح البرنامج' : 'ثبّت الآن'}</button></div>`; },

@@ -1,0 +1,10 @@
+[
+[
+"back: 'M9 5l7 7-7 7', next: 'M15 5l-7 7 7 7'",
+"back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7'"
+],
+[
+"` ${Math.round(m / 1440)} on`",
+"` ${Math.round(m / 1440)} days ago`"
+]
+]

@@ -6,7 +6,7 @@ const usd = n => `<bdi class="usd">$${n.toLocaleString('en-US')}</bdi>`;
 /* خلية من ورقة صور: خلفية فقط، بلا قص في الذاكرة */
 const wcell = r => { const [f, x, y, w, h] = r, [W, H] = WI.sz[f], X = x + 1, Y = y + 1, a = w - 2, b = h - 2; return `background-image:url(img/${f}.webp);background-size:${(W / a * 100).toFixed(3)}% ${(H / b * 100).toFixed(3)}%;background-position:${(W - a ? X / (W - a) * 100 : 0).toFixed(3)}% ${(H - b ? Y / (H - b) * 100 : 0).toFixed(3)}%`; };
 const wpic = (id, c = 'im') => `<span class="${c}" style="${wcell(WI.c[id])}"></span>`;
-const own = id => !!(S.wr && S.wr[id]), wgot = (id, k) => !!(S.wo && S.wo[id] && S.wo[id][k]);
+const own = id => !!(S.wr && S.wr[id]) || SV.has('w', id), wgot = (id, k) => !!(S.wo && S.wo[id] && S.wo[id][k]) || SV.has('k', k);
 const wsum = o => o.pc.reduce((a, k) => a + Math.abs(WL.opc[k][4] || 0), 0), wleft = o => o.pc.reduce((a, k) => a + (wgot(o.id, k) ? 0 : Math.abs(WL.opc[k][4] || 0)), 0), wapx = o => o.pc.some(k => WL.opc[k][4] < 0), wunk = o => o.pc.some(k => WL.opc[k][4] == null);
 const wprice = o => `${wapx(o) ? 'حوالي ' : ''}${usd(wsum(o))}${wunk(o) ? '+' : ''}`;
 const hook = '<svg class="hk" viewBox="0 0 40 34" aria-hidden="true"><path d="M20 18c0-5 6-5 6-10a6 6 0 0 0-12 0M20 18 3 31h34z"/></svg>';
@@ -82,7 +82,7 @@ function wrP(x) {
   paint(); const cap = im.im.map((_, k) => { const j = im.sm.indexOf(k); return j >= 0 ? `الخطوة ${j + 1}` : x.t; }), get = () => wcut(x.id, im.f, im.im);
   wstepOn(x.id, get, cap); get().then(u => { const v = $('#wv'); if (v && cur === 'w-' + x.id) v.src = u[im.cv]; }).catch(() => {});
   const b = $('#wo1'), lab = () => { b.setAttribute('aria-pressed', own(x.id)); b.classList.toggle('on', own(x.id)); $('span', b).textContent = own(x.id) ? 'في خزانتك' : 'أضفها إلى خزانتي'; }; lab();
-  b.onclick = () => { S.wr = S.wr || {}; own(x.id) ? delete S.wr[x.id] : S.wr[x.id] = 1; save(); lab(); if (own(x.id)) { Snd.hit(); const n = WR.filter(y => own(y.id)).length; toast(n === WR.length ? 'الخزانة كاملة!' : `${n} من ${WR.length}`); } };
+  b.onclick = () => { S.wr = S.wr || {}; if (SV.has('w', x.id)) return toast('هذه من ملف حفظك'); own(x.id) ? delete S.wr[x.id] : S.wr[x.id] = 1; save(); lab(); if (own(x.id)) { Snd.hit(); const n = WR.filter(y => own(y.id)).length; toast(n === WR.length ? 'الخزانة كاملة!' : `${n} من ${WR.length}`); } };
   if (x.p.length) wmapOn(x.p, 'wear');
 }
 /* طقم كامل مع وصل الشراء */
@@ -104,7 +104,7 @@ function woP(o) {
   paint(); const to = pins.length ? wmapOn(pins, 'wshop') : null;
   if (big.length) { const cap = big.map(() => o.t), get = () => wcut(o.id, 'wq', big); get().then(u => wfill(o.id, u, cap)).catch(() => {}); $('.wgl').onclick = ev => { const p = ev.target.closest('[data-g]'); if (p) get().then(u => light(u, +p.dataset.g, cap)).catch(() => {}); }; }
   const tot = () => { const a = wsum(o), l = wleft(o), n = P.filter(([k]) => wgot(o.id, k)).length, f = n === P.length; $('#rl').textContent = f ? 'الطقم كامل' : n ? 'باقي لك' : 'المجموع'; $('#rt').innerHTML = f ? ic('check') : (wapx(o) ? '≈ ' : '') + usd(l); $('#rn').textContent = f ? 'البسه من الخزانة واحفظه كطقم.' : n ? `اشتريت ${n} من ${P.length}. الطقم كله $${a.toLocaleString('en-US')}.` : wunk(o) ? 'قطعة واحدة سعرها غير مؤكد وغير محسوبة.' : 'المس القطعة حين تشتريها.'; }; tot();
-  $('.rec').onclick = ev => { const s = ev.target.closest('[data-sh]'); if (s) return to && to(+s.dataset.sh); const b = ev.target.closest('[data-k]'); if (!b) return; S.wo = S.wo || {}; const a = { ...S.wo[o.id] }, k = b.dataset.k; a[k] ? delete a[k] : a[k] = 1; Object.keys(a).length ? S.wo[o.id] = a : delete S.wo[o.id]; save(); b.setAttribute('aria-pressed', !!a[k]); if (a[k]) Snd.hit(); tot(); };
+  $('.rec').onclick = ev => { const s = ev.target.closest('[data-sh]'); if (s) return to && to(+s.dataset.sh); const b = ev.target.closest('[data-k]'); if (!b) return; S.wo = S.wo || {}; const a = { ...S.wo[o.id] }, k = b.dataset.k; if (SV.has('k', k)) return toast('هذه من ملف حفظك'); a[k] ? delete a[k] : a[k] = 1; Object.keys(a).length ? S.wo[o.id] = a : delete S.wo[o.id]; save(); b.setAttribute('aria-pressed', !!a[k]); if (a[k]) Snd.hit(); tot(); };
 }
 /* تسريحة */
 function whP(h) {

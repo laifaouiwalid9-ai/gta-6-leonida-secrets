@@ -1,0 +1,17 @@
+/* English type */
+:root{--d:"Limelight","Reem Kufi","IBM Plex Sans",Georgia,serif;--b:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-weight:400;letter-spacing:0;line-height:1.18}
+.logo{font-size:clamp(38px,11.4vw,84px);white-space:normal;text-wrap:balance;line-height:1.08;text-align:center;overflow:visible}
+@media(min-aspect-ratio:1/1){.logo{font-size:clamp(38px,4.6vw,78px)}}
+@media(max-width:380px){.logo{font-size:40px}}
+/* the words sit on the calm side of the picture, as in Arabic */
+@media(min-width:980px){.lby .pic{left:-10%;right:10%}.lby .pic::after{background:linear-gradient(270deg,#071512 0,rgba(7,21,18,.9) 28%,rgba(7,21,18,.34) 43%,transparent 55%),linear-gradient(0deg,var(--bg),transparent 22%)}.lby::before{inset:0 0 0 auto}.lby .lin{display:grid;justify-items:start;justify-content:end;grid-template-columns:min(36vw,620px)}}
+#tx,.ltr,.cdb{text-align:left;direction:ltr}
+.chp .im{background-position:3% 0}.duo8{background-position:3% 20%}
+@media(min-width:980px){.chp .im{clip-path:polygon(0 0,100% 0,100% 100%,60px 100%)}.duo8{background-position:50% 16%}}
+@media(min-width:980px){.chp .pads button{padding-inline:11px;font-size:15px}}
+@media(min-width:980px) and (max-width:1560px){.jump.scr{gap:0;padding-inline:8px}.jump.scr button{padding-inline:10px;font-size:15px}}
+.ch .ltr,.ph .en{text-align:left}
+@media(max-width:979px){.jw .cat h3{font-size:18px!important;line-height:1.2}.jw .cat .bx{padding-inline:9px!important}.cats .cat h3{letter-spacing:-.01em}.cats:not(.jw) .cat:not(:first-child) h3{font-size:22px!important;line-height:1.18}}
+@media(max-width:374px){.jw .cat h3{font-size:16px!important}}
+@media(min-width:980px) and (max-width:1200px){.cat h3{font-size:19px!important}}

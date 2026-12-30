@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Leonida Secrets · أسرار ليونيدا</title>
+<meta name="description" content="A free, unofficial guide by Walid Laifaoui, Algerian designer, to the secrets, loot, events, clothes and codes of GTA VI, in Arabic and English. دليل مجاني غير رسمي من صنع المصمم الجزائري وليد العيفاوي لأسرار ولوت GTA VI بالعربية والإنجليزية.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071512">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+/* language: saved choice, then ?lang=, then the device */
+var LG = null; try { LG = localStorage.getItem('leonida.lang'); } catch (e) {}
+var QL = /[?&]lang=(ar|en)/.exec(location.search); if (QL) LG = QL[1];
+if (LG !== 'ar' && LG !== 'en') LG = /^ar\b/i.test(navigator.language || '') ? 'ar' : 'en';
+document.documentElement.lang = LG; document.documentElement.dir = LG === 'ar' ? 'rtl' : 'ltr';
+document.title = LG === 'ar' ? 'أسرار ليونيدا' : 'Leonida Secrets';
+document.write('<link rel="stylesheet" href="css/' + LG + '.css">');
+function setLang(k) { if (k === LG) return; var a = document.getElementById('app'), q = ''; try { localStorage.setItem('leonida.lang', k); if (a && !a.hidden) sessionStorage.setItem('leonida.in', '1'); } catch (e) { q = '?lang=' + k; } if (q || location.search) location.href = location.pathname + q + location.hash; else location.reload(); }
+</script>
+</head>
+<body class="boot">
+<div id="start" class="start">
+  <picture class="scene" aria-hidden="true"><source media="(min-aspect-ratio:1/1)" srcset="img/s_d.webp"><img src="img/s_p.webp" alt="" fetchpriority="high"></picture>
+  <div class="start-in">
+    <h1 class="logo" data-en="Leonida Secrets">أسرار ليونيدا</h1>
+    <p class="sub" data-en="Secrets, loot and events, the full map, and every upgrade for Jason and Lucia">أسرار ولوت وأحداث، والخريطة كاملة، ومزايا جيسون ولوسيا</p>
+    <div class="start-b">
+      <button id="go" class="btn hot" disabled><span id="goT" data-en="Loading">جارٍ التحميل</span></button>
+      <button id="skip" class="btn ghost" disabled data-en="Quick entry">دخول سريع</button>
+    </div>
+    <div class="bar"><i id="barI"></i></div>
+    <div class="lng st0l" role="group" aria-label="اللغة / Language"><button type="button" lang="ar" onclick="setLang('ar')">العربية</button><button type="button" lang="en" onclick="setLang('en')">English</button></div>
+    <span class="mu0"><button class="kick mus0" id="sn0"></button></span>
+    <p class="mk"><b data-en="Designed by Walid Laifaoui">تصميم وليد العيفاوي</b><span data-en="Algerian designer">مصمم جزائري · Walid Laifaoui</span></p>
+    <p class="unof" data-en="A free, unofficial guide. Not affiliated with Rockstar Games.">دليل مجاني غير رسمي، ولا علاقة له بـ Rockstar Games.</p>
+  </div>
+</div>
+<div id="intro" class="intro" hidden></div>
+<div id="app" hidden>
+  <nav id="nav" class="nav" aria-label="القائمة الرئيسية" data-en-label="Main menu"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<button id="bk" class="bk" data-back aria-label="رجوع" data-en-label="Back" hidden></button>
+<div id="over"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;color:#fff">This app needs JavaScript. · هذا التطبيق يحتاج إلى تفعيل JavaScript.</p></noscript>
+<script>
+document.querySelectorAll('.st0l button').forEach(function (b) { b.setAttribute('aria-pressed', b.lang === LG); });
+if (LG === 'en') { document.querySelectorAll('[data-en]').forEach(function (x) { x.textContent = x.getAttribute('data-en'); }); document.querySelectorAll('[data-en-label]').forEach(function (x) { x.setAttribute('aria-label', x.getAttribute('data-en-label')); }); }
+document.write('<script src="js/' + LG + '.js"><\/script>');
+</script>
+</body>
+</html>

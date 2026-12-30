@@ -11,7 +11,7 @@ def lift(m):
     if v>=66: return m
     g=max(.62,math.log(78/255)/math.log(max(v,8)/255)); t=[round(255*(i/255)**g) for i in range(256)]; return m.point(t*3)
 def cell(k,w=W,h=H):
-    n,_,q=k.partition('@'); m=Image.open(B+'gl/im/'+n).convert('RGB')
+    n,_,q=k.partition('@'); p=B+'gl/im/'+n; m=Image.open(p if os.path.exists(p) else p+'.jpg').convert('RGB')
     if q:
         x,y,a,b=map(int,q.split(',')); m=m.crop((x,y,x+a,y+b)); bg=m.resize((w,round(w*b/a))); bg=bg.crop((0,(bg.height-h)//2,w,(bg.height-h)//2+h)).filter(ImageFilter.GaussianBlur(26)).point(lambda v:int(v*.55)); f=m.resize((round(h*a/b),h),Image.LANCZOS); bg.paste(f,((w-f.width)//2,0)); return bg
     s=max(w/m.width,h/m.height); r=m.resize((round(m.width*s),round(m.height*s)),Image.LANCZOS); x,y=(r.width-w)//2,(r.height-h)//2; return lift(r.crop((x,y,x+w,y+h)))

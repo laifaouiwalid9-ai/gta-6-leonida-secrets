@@ -1,0 +1,30 @@
+/* ---- public edition ---- */
+.lng{display:inline-flex;border:1px solid var(--brl);border-radius:3px;overflow:hidden;background:rgba(5,14,11,.55);backdrop-filter:blur(6px)}
+.lng button{appearance:none;border:0;background:none;color:var(--dim);font:600 15px/1 "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.lng button+button{border-inline-start:1px solid var(--brl)}
+.lng button[aria-pressed=true]{background:var(--br);color:#1a1204}
+.lng button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.st0l{margin:16px auto 2px;justify-self:center;align-self:center}
+.unof{margin:14px auto 0;font-size:14px;color:var(--dim);max-width:34em;text-wrap:balance}
+.foot .lng{margin-top:14px}.foot p a{color:var(--br)}
+.ltop .row{flex-wrap:nowrap}
+@media(max-width:420px){.ltop .lng button{padding:0 10px;font-size:14px}}
+img.noim{visibility:hidden}
+/* tailor's cards */
+.im.swt,.wc .im.swt,.hg .im.swt,.wpi .im.swt{display:flex}.im.swh,.wc .im.swh,.wpi .im.swh{display:grid}
+.swt{flex-direction:column;gap:3px;padding:10px;background:#201018}.swt i{flex:1;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.4)}
+.swh{display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--hc) 46%,#1c0f18),#1a0d15 72%)}.swh svg{width:58%;fill:none;stroke:var(--hc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+.rec .pi{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+/* who owns the picture */
+.crl{display:flex;gap:8px;margin:12px 0 0;font-size:14px;line-height:1.7;color:var(--dim)}.crl .ic{flex:none;width:18px;height:18px;margin-top:3px}.crl a{color:var(--pe)}.crl small{opacity:.85;unicode-bidi:isolate}
+.lb .crd{display:block;text-align:center;font-size:14px;color:var(--dim);padding:8px 14px 0;text-decoration:none}.lb .crd bdi{color:var(--pe);text-decoration:underline}
+/* credits page */
+.lic h2{margin-bottom:2px}.lic .lb0{margin:0 0 10px;color:var(--br);font-size:14px;letter-spacing:.02em}.lic p{line-height:1.8}.lic a{color:var(--pe)}
+.lic details{margin-top:10px;border-top:1px solid var(--brl);padding-top:10px}.lic summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.who{list-style:none;margin:8px 0 0;padding:0;columns:2 220px;column-gap:22px;max-height:420px;overflow:auto}.who.one{columns:1;max-height:none}.who li{break-inside:avoid;padding:5px 0;font-size:15px;overflow-wrap:anywhere}.who small{color:var(--dim)}
+.warn.lgl{margin:18px 0 22px;background:rgba(233,191,120,.1);color:var(--ink);border:1px solid var(--brl)}.warn.lgl .ic{color:var(--br)}
+.bn[data-f=about] .bim{background-image:url(img/h_words.webp);background-position:50% 30%}
+.f13{--fb:#0d1f2b}
+.im,.pi{position:relative}.lay{position:absolute;inset:0;background-size:cover;background-position:50% 0;border-radius:inherit}.pi .lay{background-size:cover;background-position:50% 50%}.lay.two{display:grid;gap:3px;background:#1d0e18}.lay.two.h{grid-template-columns:1fr 1fr}.lay.two b{background-size:cover;background-position:50% 50%}
+:root{--fl:16}
+.mk{margin:14px 0 0;display:grid;gap:3px;line-height:1.35}.mk b{font:700 21px/1.4 var(--d);color:var(--br)}.mk span{font-size:16px;font-weight:600;color:var(--ink)}

@@ -1,0 +1,47 @@
+Leonida Secrets · أسرار ليونيدا
+Designed by Walid Laifaoui, Algerian designer · تصميم وليد العيفاوي، مصمم جزائري
+https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets
+
+THIS APP
+The text, design and code made for this app are under
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+You may share and change it for free if you keep the names below and the same license. You may not sell it.
+The license does not cover what belongs to the people and companies named below.
+
+UNOFFICIAL
+Not affiliated with, endorsed by or approved by Rockstar Games or Take-Two Interactive.
+Not for sale. No ads. Nothing here contains or links to a copy of the game.
+
+THE GAME
+Grand Theft Auto VI, its characters, logo, footage and official pictures: (c) Rockstar Games / Take-Two Interactive.
+
+PICTURES, MAPS AND DATA
+Step pictures ........ GTA BOOM (gtaboom.com), CC BY-NC-SA 4.0. Changed: cropped, resized, converted, some brightened.
+Map ................... GTA VI Landmarks (map.gtadb.org), CC BY 4.0. Changed: colors, names, cut into tiles.
+Road event spots ...... Open GTA 6 Map (fbritoferreira), CC BY 4.0. Changed: near spots joined, areas named.
+Video frames .......... shown from YouTube's own server, with the channel named. No copies in this download.
+Clothes pictures ...... shown from Dexerto, Beebom and TechWiser, with a link. No copies in this download.
+Every article, site and channel is listed on the Credits page inside the app (floor 14).
+
+READING THE SAVE FILE
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+The table of item and cheat numbers was taken from Save Garage's data and changed to fit this guide. That table is
+under GPL-3.0 with the terms in NOTICE-Save-Garage.txt (license text: GPL-3.0.txt). Its source is leonida-src/sv/ids.json
+in the repository above. This is not the official Save Garage: NotHGM did not make, check or approve this app.
+Support the original: https://savegarage.dev/support
+The shape of the locked file was learned from GTA-6-Save-decrypt by alfizari (https://github.com/alfizari/GTA-6-Save-decrypt).
+The reading code was written from scratch. The key is not included here.
+
+FONTS (texts in the "fonts" folder)
+Reem Kufi, IBM Plex Sans, IBM Plex Sans Arabic, Limelight, Anton: SIL Open Font License 1.1
+Yellowtail: Apache License 2.0
+
+WINDOWS PROGRAM
+Electron: MIT (file LICENSE). Chromium and its parts: file LICENSES.chromium.html.
+
+MUSIC AND SOUNDS
+Made for this app with code.
+
+IS SOMETHING HERE YOURS?
+Write at https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/issues and it will be fixed or removed in the next update.

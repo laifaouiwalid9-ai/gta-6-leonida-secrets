@@ -47,3 +47,12 @@ leonida-src/glui.js
 .env.*
 *.pem
 *.key
+leonida-src/sv/key.json
+public/
+leonida-src/sv/paths.json
+
+# صور صفحة GitHub وأيقونة التطبيق: مسموحة
+!docs/*.jpg
+!docs/icon.png
+!leonida-src/icon/*.png
+leonida-src/pub/private.txt

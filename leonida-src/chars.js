@@ -78,8 +78,10 @@ window.LEO = {
     ['خزنة Slum House', '9790', 1], ['خزنة Stormy الخلفية', '7869', 1], ['باب متجر Moonstone Boutique', '0420', 1], ['خزنة مكتب Delights Cabaret', '2008', 2], ['باب مرآب راؤول', '2404', 3], ['الباب الجانبي عند Andrew Node', '5270', 3],
     ['Casa de Empeño (طلب ياسماني)', '1680', 3], ['Richardson Jewelry (طلب ياسماني)', '6815', 3], ['Rococo Rich (طلب ياسماني)', '5853', 3], ['Kowalski (طلب ياسماني)', '1282', 3], ['Skala (طلب ياسماني)', '2407', 3], ['Legendary Custom Jewelry (طلب بيلي)', '4207', 3], ['خزنة حظيرة Sundown Airfield', '3718', 4]
   ],
-  btnps: { TP: 'لوحة اللمس' },
-  btn: { TP: 'Menu ثم Map', L1: 'LB', R1: 'RB', L2: 'LT', R2: 'RT', L3: 'LS', R3: 'RS', '□': 'X', '✕': 'A', '△': 'Y', '○': 'B' },
+  /* الأزرار الأصلية للكيبورد: LibertyCity (22 ديسمبر 2026) وtruekeys 0.6.2 */
+  btnkb: { TP: 'M', CAR: 'F', TAB: 'Q / Tab', SEL: 'V', L1: 'Tab', R1: 'Q', L2: 'زر الفأرة الأيمن', R2: 'زر الفأرة الأيسر', L3: 'Shift', R3: 'C', '□': 'R', '✕': 'Space', '△': 'E', '○': 'Ctrl' },
+  btnps: { TP: 'لوحة اللمس', SEL: 'لوحة اللمس' },
+  btn: { TP: 'Menu ثم Map', SEL: 'View', L1: 'LB', R1: 'RB', L2: 'LT', R2: 'RT', L3: 'LS', R3: 'RS', '□': 'X', '✕': 'A', '△': 'Y', '○': 'B' },
   cg: { p: 'اللاعب والمال', c: 'القتال والسلاح', v: 'سيارات وطائرات', w: 'الوقت والطقس', f: 'فلاتر الشاشة' },
   ctop: ['Get $250,000', 'Body Armor', 'Infinite Ammo', 'All Explosive Weapons', 'Truffade Thrax', 'Hauners Rhino Tank'],
   cfix: [

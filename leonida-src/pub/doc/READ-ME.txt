@@ -1,0 +1,24 @@
+أسرار ليونيدا · Leonida Secrets
+تصميم وليد العيفاوي، مصمم جزائري · Designed by Walid Laifaoui, Algerian designer
+
+================  بالعربية  ================
+برنامج Windows:
+ 1. فك الضغط عن الملف كاملاً (زر الفأرة الأيمن ثم Extract All). لا تشغّله من داخل الملف المضغوط.
+ 2. افتح المجلد واضغط مرتين على LeonidaSecrets.exe
+ 3. إذا ظهرت نافذة زرقاء من Windows، فالسبب أن البرنامج جديد وغير موقّع: اضغط More info ثم Run anyway.
+ 4. اختر لغتك: العربية أو English.
+نسخة المتصفح (Windows وMac وLinux): فك الضغط، ثم افتح index.html
+
+اربط حفظك (نسخ الحاسوب): افتح «حفظك» في الطابق 13. البرنامج يقرأ فقط، ولا يكتب في ملفاتك، ولا يرسل شيئاً.
+الخرائط والأسرار والصور الأساسية تعمل بلا إنترنت. لقطات YouTube وصور الملابس تحتاج إنترنت.
+
+================  English  ================
+Windows program:
+ 1. Unzip the whole file (right click, then Extract All). Do not run it from inside the zip.
+ 2. Open the folder and double click LeonidaSecrets.exe
+ 3. If Windows shows a blue window, it is because the program is new and not signed: press More info, then Run anyway.
+ 4. Pick your language: العربية or English.
+Browser version (Windows, Mac, Linux): unzip, then open index.html
+
+Link your save (PC copies): open "Your save" on floor 13. The program only reads. It never writes to your files or sends anything.
+The map, the secrets and the main pictures work offline. YouTube frames and clothes pictures need the internet.

@@ -3,7 +3,7 @@ import re, json, shutil, os
 B = _S + ''; L = _A + ''
 s = open(B + 'base_app.js').read()
 F = dict(re.findall(r'//@@(\w+)\n(.*?)(?=//@@)', open(B + 'ui.js').read(), re.S)); F.update(re.findall(r'//@@(\w+)\n(.*?)(?=//@@)', open(B + 'intro.js').read(), re.S)); F.update(re.findall(r'//@@(\w+)\n(.*?)(?=//@@)', open(B + 'sync.js').read() + '\n' + open(B + 'music.js').read(), re.S))
-F.update(re.findall(r'//@@(\w+)\n(.*?)(?=//@@)', open(B + 'glui.js').read() + '\n' + open(B + 'pcui.js').read() + '\n' + open(B + 'wrui.js').read() + '\n' + open(B + 'lux.js').read() + '\n' + open(B + 'tbl.js').read() + '\n' + open(B + 'evui.js').read(), re.S))
+F.update(re.findall(r'//@@(\w+)\n(.*?)(?=//@@)', open(B + 'glui.js').read() + '\n' + open(B + 'ver.js').read() + '\n' + open(B + 'svr.js').read() + '\n' + open(B + 'wrui.js').read() + '\n' + open(B + 'lux.js').read() + '\n' + open(B + 'tbl.js').read() + '\n' + open(B + 'evui.js').read(), re.S))
 def cut(a, z, new, inc=False):
     """replace from the text a up to the text z (kept unless inc)"""
     global s
@@ -70,6 +70,7 @@ rep("const e = BY[n]; if (!e) return go('index'); S.last = n; save();", "const e
 s = s.replace('S.ch === c', 'S.cp === c').replace('e.cn <= S.ch', 'e.cn <= S.cp').replace('S.ch = +b.dataset.ch', 'S.cp = +b.dataset.ch'); assert 'S.ch ' not in s and 'S.sp ' not in s, re.findall(r'.{40}S\.sp .{20}', s)
 rep("document.title = e ? e.ar :", "document.title = e && !sealed(e) ? e.ar :")
 cut('  <section class="sec"><div class="hd"><h2>المفضلة</h2></div>', '  <section class="sec"><h2>انقل تقدمك', '''  <section class="sec"><div class="hd"><h2>المفضلة</h2></div>${fv.length ? `<div class="grid">${fv.map(card).join('')}</div>` : '<p style="color:var(--dim)">اضغط «مفضلة» داخل أي سر ليظهر هنا.</p>'}</section>
+  <section class="sec"><h2>بماذا تلعب؟</h2><p style="color:var(--dim);margin:6px 0 12px">كل الأزرار في الشروحات تظهر حسب ما تلعب به: يد PS5 أو يد Xbox أو كيبورد وماوس.</p>${padT()}</section>
   <section class="sec"><h2>فصلك في القصة</h2><p style="color:var(--dim);margin:6px 0 12px">يغيّر اقتراحات صفحة «الآن» فقط. لا يُقفل أي سر بسببه.</p><div class="chs c6">${[1, 2, 3, 4, 5, 6].map(c => `<button data-me="${c}" aria-pressed="${S.cp === c}">${c > 5 ? 'أنهيتها' : c}</button>`).join('')}</div></section>
   <section class="sec"><h2>الحرق</h2><p style="color:var(--dim);margin:6px 0 12px">${D.E.filter(e => e.sx).length === 1 ? 'سر واحد فقط يلمّح للقصة' : D.E.filter(e => e.sx).length + ' أسرار تلمّح للقصة'}، فأخفيناه من كل الصفحات. الباقي كله ظاهر.</p><button class="btn sm" id="s4">${S.all ? 'أخفِ ما يحرق القصة' : 'أنهيت القصة: أظهر كل شيء'}</button></section>
   ${window.claude ? `<section class="sec"><h2>على الحاسوب</h2><p style="color:var(--dim);margin:6px 0 12px">افتح التطبيق من برنامج Claude على الحاسوب بنفس حسابك، ثم من قائمته اختر Install as app. تقدمك يصل وحده.</p><div id="dsk2">${Desk.box()}</div><p class="note" id="syn">${Sync.txt()}</p></section>` : ''}
@@ -81,11 +82,11 @@ rep("const el = $('#mp'), ms = $('#ms'); let L = 0;", "const el = $('#mp'), ms =
 rep("else if (MS.cam) map.set(...MS.cam);", "else if (MS.pl != null) { const i = MS.pl; MS.pl = null; town(i, 1); } else if (cam0) map.set(...cam0);")
 # router
 rep('home, map: mapPage, index,', 'home, map: mapPage, index: () => { idx.g = \'\'; index(); },')
-rep('codes, now, words, me, more }', "secrets, loot, codes, cheats, chars, glitches, wear, pc: pcPage, table, events, now, words, me }")
+rep('codes, now, words, me, more }', "secrets, loot, codes, cheats, chars, glitches, wear, save: saveP, table, events, now, words, me }")
 rep('h.match(/^(s|c)-(\\w+)$/)', 'h.match(/^(s|c|x|w|e)-(\\w+)$/)')
 rep("if (m) m[1] === 's' ? secret(+m[2]) : cat(m[2]);", "if (m) m[1] === 's' ? secret(+m[2]) : m[1] === 'x' ? glitch(m[2]) : m[1] === 'w' ? wearP(m[2]) : m[1] === 'e' ? eventP(m[2]) : cat(m[2]);")
-rep("nav(m ? (m[1] === 'c' ? 'home' : 'index') : ['now', 'words', 'me'].includes(h) ? 'more' : PG[h] ? h : 'home');", "const gg = h === 'glitches' || m && m[1] === 'x', ww = h === 'wear' || m && m[1] === 'w'; nav(floorOf(h), h); if (h === 'home') Desk.show();\n  const tk = gg ? ['', '#2af5ff', '', '#0d0d14', '#1a1a27', '#252537'] : ww ? ['', '#ff8fb1', '', '#240b1d', '#3a1230', '#4d1b40'] : m ? CAT[m[1] === 's' ? BY[+m[2]]?.c : m[2]] : h === 'pc' ? ['', '#c6ff3d', '', '#0f1419', '#1c2530', '#28333f'] : h === 'chars' ? ['', '#f3b683', '', '#170c06', '#2b1a0f', '#3d2717'] : null, bs = document.body.style; bs.setProperty('--tc', tk ? tk[1] : '#e9bf78'); ['--bg', '--bg2', '--card'].forEach((v, i) => tk ? bs.setProperty(v, tk[3 + i]) : bs.removeProperty(v)); document.body.classList.toggle('tint', !!tk);")
-rep('now|words|me|more)$/', 'secrets|loot|cheats|chars|glitches|wear|pc|table|events|now|words|me)$/')
+rep("nav(m ? (m[1] === 'c' ? 'home' : 'index') : ['now', 'words', 'me'].includes(h) ? 'more' : PG[h] ? h : 'home');", "const gg = h === 'glitches' || m && m[1] === 'x', ww = h === 'wear' || m && m[1] === 'w'; nav(floorOf(h), h); if (h === 'home') Desk.show();\n  const tk = gg ? ['', '#2af5ff', '', '#0d0d14', '#1a1a27', '#252537'] : ww ? ['', '#ff8fb1', '', '#240b1d', '#3a1230', '#4d1b40'] : m ? CAT[m[1] === 's' ? BY[+m[2]]?.c : m[2]] : h === 'chars' ? ['', '#f3b683', '', '#170c06', '#2b1a0f', '#3d2717'] : null, bs = document.body.style; bs.setProperty('--tc', tk ? tk[1] : '#e9bf78'); ['--bg', '--bg2', '--card'].forEach((v, i) => tk ? bs.setProperty(v, tk[3 + i]) : bs.removeProperty(v)); document.body.classList.toggle('tint', !!tk);")
+rep('now|words|me|more)$/', 'secrets|loot|cheats|chars|glitches|wear|save|table|events|now|words|me)$/')
 # dictionary rows, video caption under the picture, film cover label
 rep('<div class="wd"><h3 style="unicode-bidi:plaintext;text-align:right">', '<div class="wd"><h3>')
 rep('''<span class="pb">${ic('play')}</span><span class="cp"><small>''', '''<span class="pb">${ic('play')}</span></a><p class="vcap"><small>''')
@@ -106,18 +107,17 @@ addEventListener('scroll', () => $('#bk').classList.toggle('sm', scrollY > 90), 
 let ovN = 0; new MutationObserver(() => { const n = $('#over').childElementCount; try { if (n && !ovN) history.pushState({ ov: 1 }, ''); else if (!n && ovN && history.state && history.state.ov) history.back(); } catch (e) {} ovN = n; }).observe($('#over'), { childList: true });
 addEventListener('popstate', () => { const o = over(); if (o && !(history.state && history.state.ov)) o.click(); });""")
 rep("const same = cur === h; cur = h; hist++;", "const same = cur === h; cur = h; hist++; track(h);")
-rep("$('.lb')?.remove();", "$$('.lb,.musb').forEach(x => x.remove());")
+rep("$('.lb')?.remove();", "$$('.lb').forEach(x => x.remove());")
 # boot: preload tune, intro pictures and first map tiles; start pictures and sound together
 rep('MapCore.init(D.T)', 'MapCore.init(D.T, D.PR)')
 rep("+ '%'; bar(6);", "+ '%'; bar(6); Snd.load(); { const b = $('#sn0'), t = () => { b.innerHTML = S.snd ? 'الصوت: يعمل' : 'الصوت: مكتوم'; }; t(); b.onclick = () => { S.snd = S.snd ? 0 : 1; save(); t(); if (S.snd) Snd.hit(); }; }")
 rep("  bar(100); loadThumbs('sec');", "  D.L.unshift(elayer(), glayer(), ...wlayers()); bar(100); const f0 = reduce ? 0 : new Promise(r => setTimeout(() => r(I3.load()), 60));\n  Promise.race([Promise.all([Snd.ld, f0]), new Promise(r => setTimeout(r, 9000))]).then(() => { if (!reduce) MapCore.warm(['1_0_0', '1_1_0', '1_0_1', '1_1_1', '3_3_3', '3_4_3']); loadThumbs('sec');"); rep("setTimeout(() => Object.keys(CAT).forEach((c, i) => setTimeout(() => loadThumbs(c), i * 250)), 400);", "setTimeout(() => Object.keys(CAT).forEach((c, i) => setTimeout(() => loadThumbs(c), i * 250)), 400); });")
 rep("Snd.theme(); G.disabled = K.disabled = true; runIntro().then(enter); };", "if (S.snd) Snd.loud(); Snd.on(); G.disabled = K.disabled = true; $('#goT').textContent = 'لحظة…'; runIntro().then(enter); };")
-rep('id="s2">شاهد الدخولية من جديد</button>', 'id="s2">شاهد الدخولية من جديد</button><button class="btn sm" data-music>${ic(\'vol\')}غيّر موسيقى الدخولية</button>')
 rep("Snd.theme(); runIntro(); };", "if (S.snd) Snd.loud(); Snd.on(); runIntro(); };")
-rep("  const G = $('#go'), K", "  Sync.start(); Desk.start();\n  const G = $('#go'), K")
+rep("  const G = $('#go'), K", "  Sync.start(); Desk.start().then(() => { saveDraw(); return Live.back(); }).catch(() => {});\n  const G = $('#go'), K")
 rep("${E.length} سراً · ${E.filter(e => e.k.length).length} مكاناً بأكواده · خريطة كاملة حتى المبنى", "${num(E.length)}، والخريطة كاملة، ومزايا جيسون ولوسيا")
 rep("GTABOOM وLeonida Routes وPush Square", "GTABOOM وLeonida Routes وGTA Culture وPush Square")
-rep('/* الآن */', F['pc'] + '\n' + F['glitch'] + '\n' + F['wear'] + '\n' + F['table'] + '\n' + F['events'] + '\n/* الآن */')
+rep('/* الآن */', F['ver'] + '\n' + F['save'] + '\n' + F['glitch'] + '\n' + F['wear'] + '\n' + F['table'] + '\n' + F['events'] + '\n/* الآن */')
 rep("const loadThumbs = c => tl[c] || (tl[c] = (L => cut(`img/c_${c}.webp`, L.map(e => e.cv.slice(1))).then(u => { L.forEach((e, i) => thumbs[e.n] = u[i]); paint(); }))(E.filter(e => e.c === c)).catch(() => { delete tl[c]; }));", "const loadThumbs = c => tl[c] || (tl[c] = (L => cut(`img/c_${c}.webp`, L.map(e => e.cv.slice(1))).then(u => { L.forEach((e, i) => thumbs[e.n] = u[i]); paint(); }))(E.filter(e => e.cv[0] === c)).catch(() => { delete tl[c]; }));")
 rep('if (e) loadThumbs(e.c).then(', 'if (e) loadThumbs(e.cv[0]).then(')
 rep(': loadThumbs(BY[el.dataset.th].c)', ': loadThumbs(BY[el.dataset.th].cv[0])')
@@ -147,7 +147,7 @@ def deco(t, hue=1):
     t = re.sub(r'font:400 ([^;}/]+/[\d.]+|[^;}/]+?) var\(--d', r'font:700 \1 var(--d', t)
     t = re.sub(r'(border(?:-[a-z]+){0,2}-radius|border-radius):([^;}]+)', lambda m: m[1] + ':' + re.sub(r'\b(1[2-9]|2\d|3[0-4])px', '3px', re.sub(r'\b(\d|1[01])px', lambda k: k[0] if int(k[1]) < 4 else '2px', m[2])), t)
     return t.replace('100vw', '(100vw - var(--side))')
-open(L + 'app.css', 'w').write('\n'.join([deco(R('css_head.css')), R('css_intro.css'), deco('\n'.join([R('css_main.css'), film, R('css_desk.css'), R('css_new.css')])), deco(R('css_gl.css'), 0), deco(R('css_pc.css'), 0), deco(R('css_wr.css'), 0), R('css_fix.css'), R('css_lux.css'), R('css_tbl.css'), R('css_ev.css')]))
+open(L + 'app.css', 'w').write('\n'.join([deco(R('css_head.css')), R('css_intro.css'), deco('\n'.join([R('css_main.css'), film, R('css_desk.css'), R('css_new.css')])), deco(R('css_gl.css'), 0), deco(R('css_pc.css'), 0), deco(R('css_wr.css'), 0), R('css_fix.css'), R('css_lux.css'), R('css_tbl.css'), R('css_ev.css'), R('css_save.css')]))
 
 m = R('base_map.js').replace('Tajawal', '"IBM Plex Sans Arabic"').replace("'700 13px \"IBM", "'700 15px \"IBM").replace('v.Y + 13)', 'v.Y + 15)')
 def mr(a, b):
@@ -173,10 +173,13 @@ m = m[:i] + """    names(g) {
         if (!H && (hood ? (s < .13 || s > 1.6) : (s > 1.1 || (!big && n * s < 1.5)))) continue;
         const [X, Y] = this.px(x, y); if (X < -80 || Y < -30 || X > this.w + 80 || Y > this.h + 30) continue;
         const f = H ? 21 : hood ? 15 : clamp((big ? 11.5 : 11) + Math.log2(n) * .45 + s * 26, 14.5, vb ? 26 : 22), bw = en.length * f * .29 + 8, bh = f * .66;
-        const free = q => !used.some(u => Math.abs(u[0] - X) < u[2] + bw && Math.abs(u[1] - q) < u[3] + bh) && !(this.vis || []).some(v => { const r = v.cl ? 21 : 16; return Math.abs(v.X - X) < bw + r * .7 && Math.abs((v.cl ? v.Y : v.Y - 16) - q) < bh + r * .8; });
-        let Q = [0, 22, -22, 40, -40, 58, -58].map(o => Y + o).find(free), up = H; if (Q === undefined && big) { Q = [0, 20, -20, 40, -40].map(o => Y + o).find(q => !used.some(u => Math.abs(u[0] - X) < u[2] + bw && Math.abs(u[1] - q) < u[3] + bh)); up = true; } if (Q === undefined) continue; used.push([X, Q, bw, bh]);
-        if (up) { this.late.push([en, X, Q, f, H]); continue; }
-        g.font = (hood ? '600 ' : '700 ') + f + 'px "IBM Plex Sans Arabic",sans-serif'; g.strokeStyle = this.night ? 'rgba(18,9,40,.92)' : 'rgba(16,28,60,.85)'; g.lineWidth = 4.5; g.strokeText(en, X, Q); g.fillStyle = hood ? '#ffe3c4' : '#fff'; g.fillText(en, X, Q);
+        const clear = (p, q) => !used.some(u => Math.abs(u[0] - p) < u[2] + bw && Math.abs(u[1] - q) < u[3] + bh), free = ([p, q]) => clear(p, q) && !(this.vis || []).some(v => { const r = v.cl ? 23 : 16; return Math.abs(v.X - p) < bw + r && Math.abs((v.cl ? v.Y : v.Y - 16) - q) < bh + r; });
+        /* الاسم قرب مدينته، ولا يغطي أي علامة. إذا لم يجد مكاناً قربها ابتعد قليلاً وربطه خط بها */
+        const C = [0, 22, -22, 40, -40, 58, -58].map(o => [X, Y + o]); if (big && !H) for (const k of [1, 1.6, 2.3, 3]) for (const [i, j] of [[1, 0], [-1, 0], [1, .8], [-1, .8], [1, -.8], [-1, -.8], [0, 1.6], [0, -1.6]]) C.push([clamp(X + i * (bw + 22) * k, bw + 6, this.w - bw - 6), Y + j * 34 * k]);
+        let Q = C.find(free), up = H; if (!Q && (big || H)) { Q = [0, 20, -20, 40, -40].map(o => [X, Y + o]).find(q => clear(...q)); up = true; } if (!Q) continue; const [A, B] = Q; used.push([A, B, bw, bh]);
+        if (up) { this.late.push([en, A, B, f, H]); continue; }
+        if (Math.hypot(A - X, B - Y) > 62) { g.beginPath(); g.moveTo(X, Y); g.lineTo(A > X + bw ? A - bw : A < X - bw ? A + bw : A, B > Y + bh ? B - bh : B < Y - bh ? B + bh : B); g.lineWidth = 3.5; g.strokeStyle = 'rgba(16,28,60,.6)'; g.stroke(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); }
+        g.font = (hood ? '600 ' : '700 ') + f + 'px "IBM Plex Sans Arabic",sans-serif'; g.strokeStyle = this.night ? 'rgba(18,9,40,.92)' : 'rgba(16,28,60,.85)'; g.lineWidth = 4.5; g.strokeText(en, A, B); g.fillStyle = hood ? '#ffe3c4' : '#fff'; g.fillText(en, A, B);
       }
     }
     tops(g) {
@@ -193,16 +196,17 @@ mr('r = 14 + Math.min(n, 12) * .75', 'r = (s < .06 && this.w < 700 ? 11 : 14) + 
 mr('this.small(g); this.main(g, t);', 'this.small(g); this.main(g, t); this.tops(g);')
 open(L + 'map.js', 'w').write(m)
 assert 'Snd.on(); G.disabled' in open(L + 'app.js').read()
-open(L + 'chars.js', 'w').write(R('chars.js') + '\n' + R('gl.js') + '\n' + R('pc.js') + '\nwindow.LEO.glx = ' + R('gl_im.json') + ';\n' + R('wr.js') + '\n' + R('of.js') + '\n' + R('hr.js') + '\n' + R('ev.js') + '\nwindow.LEO.ev.sz = ' + json.dumps(json.load(open(B + 'ev_im.json'))['sz']) + ';window.LEO.ev.im = ' + json.dumps(json.load(open(B + 'ev_im.json'))['im']) + ';\n' + '\nwindow.LEO.wrim = ' + R('w_im.json') + ';\n'); open(L + 'film.js', 'w').write(open(B + 'film_src.js').read().replace('__GLYPH__', open(B + 'three/glyph.json').read())); shutil.copy(B + 'theme.mp3', L + 'theme.mp3')
+open(L + 'chars.js', 'w').write(R('chars.js') + '\n' + R('gl.js') + '\nwindow.LEO.vers = ' + json.dumps([['1.0.2.1', 'النسخة الأولى', '19 نوفمبر'], ['1.0.2.2', '', '23 نوفمبر'], ['1.0.3.0', '', '30 نوفمبر'], ['1.0.3.1', 'آخر تحديث', '8 ديسمبر']], ensure_ascii=False) + ';\nwindow.LEO.sv = ' + json.dumps(json.load(open(B + 'sv/ids.json')), separators=(',', ':')) + ';\nwindow.LEO.svk = ' + (R('sv/key.json') if os.path.exists(B + 'sv/key.json') else 'null') + ';\nwindow.LEO.svp = ' + (R('sv/paths.json') if os.path.exists(B + 'sv/paths.json') else '[]') + ';' + '\nwindow.LEO.glx = ' + R('gl_im.json') + ';\n' + R('wr.js') + '\n' + R('of.js') + '\n' + R('hr.js') + '\n' + R('ev.js') + '\nwindow.LEO.ev.sz = ' + json.dumps(json.load(open(B + 'ev_im.json'))['sz']) + ';window.LEO.ev.im = ' + json.dumps(json.load(open(B + 'ev_im.json'))['im']) + ';\n' + '\nwindow.LEO.wrim = ' + R('w_im.json') + ';\n'); open(L + 'film.js', 'w').write(open(B + 'film_src.js').read().replace('__GLYPH__', open(B + 'three/glyph.json').read())); shutil.copy(B + 'theme.mp3', L + 'theme.mp3')
 N = [e for e in json.load(open(L + 'data.json'))['E'] if not e.get('sx')]
 h = R('base_index.html').replace('family=Lalezar&family=Tajawal:wght@400;500;700;800', 'family=Reem+Kufi:wght@600;700&family=Limelight&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Yellowtail').replace('#120a26', '#071512')
 h = h.replace('164 لغزاً وخزنة وسيارة وسلاحاً وكنزاً مع الخطوات والأكواد والتوقيت والفيديوهات. فيه خريطة ليونيدا كاملة بزوم يصل إلى المباني، فهرس وبحث، صفحة أكواد، قاموس، ومتابعة التقدم.', f'{len(N)} لغزاً وخزنة وسيارة وسلاحاً وكنزاً مع الخطوات والأكواد والتوقيت والفيديوهات. فيه خريطة ليونيدا بأسماء المدن الإنجليزية، صفحة مزايا جيسون ولوسيا، أكواد الخزائن وأكواد الغش، قاموس، ومتابعة التقدم.')
 h = h.replace('164 سراً · 45 مكاناً بأكواده · خريطة كاملة حتى المبنى', f'{len(N)} أسرار، والخريطة كاملة، ومزايا جيسون ولوسيا').replace('<script src="app.js">', '<script src="chars.js"></script>\n<script src="app.js">')
 h = h.replace('<div class="scene" id="scene" aria-hidden="true"></div>', '<picture class="scene" aria-hidden="true"><source media="(min-aspect-ratio:1/1)" srcset="img/s_d.webp"><img src="img/s_p.webp" alt="" fetchpriority="high"></picture>')
 h = h.replace('<div id="over"></div>', '<button id="bk" class="bk" data-back aria-label="رجوع" hidden></button>\n<div id="over"></div>'); assert 'id="bk"' in h
-h = h.replace('</head>', '<link rel="artifact-thumbnail" href="thumb.jpg">\n<script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>\n</head>')
-h = h.replace('مع دخولية سينمائية', 'مع دخولية سينمائية بلقطات اللعبة')
-h = h.replace('<p class="kick">دليل عربي غير رسمي للاعبي GTA VI</p>', '<span class="mu0"><button class="kick mus0" data-music>غيّر موسيقى الدخولية</button><button class="kick mus0" id="sn0"></button></span>'); assert 'data-music' in h
+h = h.replace('</head>', '<link rel="icon" type="image/png" href="img/icon.png">\n<link rel="artifact-thumbnail" href="thumb.jpg">\n<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>\n</head>')
+h = h.replace('مع دخولية سينمائية', 'مع مشهد افتتاحي من اللعبة')
+h = h.replace('<p class="kick">دليل عربي غير رسمي للاعبي GTA VI</p>', '<span class="mu0"><button class="kick mus0" id="sn0"></button></span>'); assert 'id="sn0"' in h
 assert '164' not in h, re.findall(r'.{30}164.{30}', h)
 open(L + 'index.html', 'w').write(h)
 print('ok', left, len(s), len(N))
+import shutil; shutil.copy(B + 'icon/i256.png', L + 'img/icon.png')
