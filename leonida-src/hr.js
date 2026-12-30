@@ -1,0 +1,62 @@
+/* الصالونات: [الاسم، الحي، x، y، ملاحظة] */
+window.LEO.hsl = {
+  aby: ['A Better You', 'Belville', -1239, 2905], auc: ['Au Courant', 'Peacock Bay', -1200, -1748], bar: ['Barnacle Beauties', 'Key Lento', -3203, -6686], cat: ['Captain Starlings Barber Shop', 'Ambrosia', -2770, 4338],
+  clf: ['Clip & Fade', 'Stockyard', -290, 1808], cro: ['Crosstown Cutz', 'Crosstown', -637, 1194], fab: ['Fabiola\'s Unisex Salon', 'Rockridge', -1214, 1126], gab: ['Gabriel Wexler', 'Ocean Beach', 1828, 602],
+  cla: ['Hair By Clair', 'Capri', -6942, 175], kur: ['Kurt\'s Barber Shop', 'Hamlet', -2572, -3550], lor: ['Lori Scott Hair & Beauty', 'Watson Bay', -4949, -3353], ony: ['Onyx Salon', 'Decor District', -171, 2186],
+  oom: ['Oomph!', 'Washington Beach', 1906, 1618], pea: ['Pearl House Hair Salon', 'Port Gellhorn', -6329, 3282], blb: ['Salon Belle', 'Rockridge', -1307, 810], per: ['Salon Pérez', 'Little Cuba', -1054, 150], sar: ['Sara\'s Unisex Salon', 'Hamlet', -2562, -3403, 'Ultimate Edition فقط']
+};
+/* مجلات التسريحات: [المكان، x، y، الخطوات [النص، الصورة]] */
+window.LEO.hmg = {
+  red: ['شقق على شاطئ Key Lento', -1871, -5418, [['ادخل من بوابة السياج الشبكي إلى عمارة صغيرة على الشاطئ، واصعد الدرج الخارجي حتى السطح.', 'mg/05-2-key-lento-beach-apartments-location.jpg'], ['على السطح كرسيان طويلان وطاولة خشب. المجلة على الأرض بجانب الطاولة، من جهة الدرج.', 'mg/05-3-key-lento-beach-apartments-magazine.jpg']], 5],
+  cow: ['بيت خشبي في Watson Bay', -4931, -2989, [['في Watson Bay بيت أخضر على أعمدة، تحته سيارة SUV وقارب. اصعد الدرج الخارجي.', 'mg/07-2-watson-bay-stilt-house-location.jpg'], ['ادخل الغرفة التي فيها زينة الفلامنغو، وهي مظلمة. المجلة على الكرسي بجانب الخزانة.', 'mg/07-3-watson-bay-stilt-house-magazine.jpg']], 7],
+  lum: ['مقطورة في Balsero', -2621, 661, [['مقطورة بيضاء وسط حديقة مهملة، أمامها فلامنغو بلاستيك وسيارة مغطاة. الباب مقفول: افتحه بـ Snap Gun.', 'mg/16-2-balsero-trailer-location.jpg'], ['المجلة على الأريكة البنية في الصالون، مقابل التلفاز.', 'mg/16-3-balsero-trailer-magazine.jpg']], 16],
+  ros: ['موتيل في La Perle', -977, 1507, [['موتيل بطابقين حول ساحة. الغرفة في الطابق الأرضي: افتح بابها بـ Snap Gun.', 'mg/18-2-la-perle-motel-room-location.jpg'], ['المجلة فوق السرير، بجانب أقراط.', 'mg/18-3-la-perle-motel-room-magazine.jpg']], 18],
+  bbc: ['مسبح The Emerald في Ocean Beach', 1700, 1045, [['The Emerald تعرفه من ضوء النيون الأخضر. اركب المصعد إلى المسبح.', 'mg/22-2-the-emerald-pool-deck-location.jpg'], ['المجلة على الخشب عند رجل كرسي الشمس، على حافة المسبح.', 'mg/22-3-the-emerald-pool-deck-magazine.jpg']], 22],
+  flo: ['كراج الرسمة في Decor District', -233, 2031, [['كراج عليه رسمة كبيرة برتقالية وسوداء كأشعة الشمس. افتح بابه المعدني بـ Snap Gun.', 'mg/26-2-decor-district-mural-garage-location.jpg'], ['المجلة على الأرض، قرب كيس التسوق وحامل الإضاءة.', 'mg/26-3-decor-district-mural-garage-magazine.jpg']], 26],
+  lil: ['مسبح Starlet Motel الفارغ', -5310, 3469, [['Starlet Motel في الطرف الشرقي من Port Gellhorn. ادخل إلى مسبحه الفارغ: المجلة على الأرض عند أول كرسي أزرق بجانب السياج.', 'mg/39-2-starlet-motel-pool-magazine.jpg']], 39],
+  pum: ['بيت خشبي في Port Gellhorn', -6973, 3743, [['غرب Port Gellhorn عند الشاطئ، بيت خشبي له شرفة خلفية مرتفعة وكرسيان طويلان. المجلة على خشب الشرفة بجانب الكرسيين.', 'mg/43-2-port-gellhorn-wooden-porch-magazine.jpg']], 43]
+};
+/* التسريحات. k: h شعر، b لحية وشارب | tb: التبويب في الصالون (S Signature، T Standard، M Magazine Styles) | sl: الصالونات | all: في كل الصالونات | mg: مجلة | im: الصورة@القص */
+window.LEO.hr = [
+  { id: 'h_wcp', who: 'j', k: 'h', en: 'Wavy Center Part', t: 'مموج مفروق من الوسط', pr: 60, tb: 'S', sl: ['bar'], im: 'dx/hairstyles_wavy-center-part', i: 'الأطول والأجمل لجيسون. صالون واحد يعرفها.', cl: 'Jet Black لشكل John Wick.', sr: [['GTA6.house', 'https://gta6.house/guides/gta-6-john-wick-outfit-car'], ['Beebom', 'https://beebom.com/best-gta-6-jason-outfits/']] },
+  { id: 'h_ssb', who: 'j', k: 'h', en: 'Short Slick Back', t: 'قصير مصفف للخلف', pr: 105, tb: 'S', sl: ['aby', 'auc', 'cla'], im: 'dx/hairstyles_short-slick-back', i: 'أنيقة مع كل بدلة، وهي تسريحة ثلاثة أطقم هنا.', cl: 'Jet Black.', sr: [['GTA6.house', 'https://gta6.house/guides/gta-6-best-hairstyles-makeup-nails-locations'], ['GTA Culture', 'https://gtaculture.com/guides/gta-6-best-outfits']] },
+  { id: 'h_lsb', who: 'j', k: 'h', en: 'Long Slick Back', t: 'طويل مصفف للخلف', pr: 63, tb: 'T', all: 1, im: 'dx/hairstyles_long-slick-back', i: 'شكل رئيس العصابة. رخيصة، وتجدها في أي صالون.', rb: 1 },
+  { id: 'h_wsb', who: 'j', k: 'h', en: 'Wavy Slick Back', t: 'مموج للخلف', pr: 66, tb: 'T', all: 1, im: 'dx/hairstyles_wavy-slick-back', i: 'متوسطة الطول ومموجة. من أفضل القصات العادية، وفي أي صالون.', rb: 1 },
+  { id: 'h_usb', who: 'j', k: 'h', en: 'Undercut Slick Back', t: 'جوانب محلوقة وفوق للخلف', pr: 72, tb: 'S', sl: ['cat', 'cro', 'cla', 'kur', 'ony'], im: 'dx/hairstyles_undercut-slick-back', i: 'نظيفة من الجوانب، وتناسب الخوذة والقبعات.', rb: 1 },
+  { id: 'h_hfs', who: 'j', k: 'h', en: 'High Fade Side Swept', t: 'فايد عالٍ مائل', pr: 82, tb: 'S', sl: ['auc', 'cro', 'cla', 'ony', 'per'], im: 'dx/hairstyles_high-fade-side-swept', i: 'حلاقة اليوم: فايد من الجوانب ومائل من فوق.', rb: 1 },
+  { id: 'h_csq', who: 'j', k: 'h', en: 'Close Sides Tousled Quiff', t: 'كويف مبعثر', pr: 85, tb: 'S', sl: ['auc', 'cro', 'ony', 'per'], im: 'dx/hairstyles_close-sides-tousled-quiff', i: 'مرفوعة ومبعثرة، للملابس اليومية.', rb: 1 },
+  { id: 'h_sup', who: 'j', k: 'h', en: 'Short Undercut Pompadour', t: 'بومبادور قصير', pr: 89, tb: 'S', sl: ['cro', 'gab', 'cla', 'ony', 'per'], im: 'dx/hairstyles_short-undercut-pompadour', i: 'كلاسيكية بلمسة حديثة، جميلة مع جاكيت جلد.', rb: 1 },
+  { id: 'h_sbb', who: 'j', k: 'h', en: 'Skinny Box Braids', t: 'ضفائر رفيعة', pr: 84, tb: 'S', sl: ['fab'], im: 'dx/hairstyles_skinny-box-braids', i: 'ضفائر طويلة لجيسون، من صالون واحد فقط.', rb: 1 },
+  { id: 'h_bct', who: 'j', k: 'h', en: 'Braided Cornrows Top Knot', t: 'ضفائر بعقدة فوق', pr: 74, tb: 'S', sl: ['bar', 'fab'], im: 'dx/hairstyles_braided-cornrows-top-knot', i: 'ضفائر مشدودة وعقدة. مرتبة وقوية.', rb: 1 },
+  { id: 'h_red', who: 'j', k: 'h', en: 'Red Braided Cornrows Top Knot', t: 'ضفائر حمراء بعقدة', pr: 175, tb: 'M', mg: 'red', im: 'yt/o_5azHQPq8Y_1@490,40,540,540', i: 'الأغرب والأندر لجيسون. لا تظهر في الصالون حتى تمسح مجلتها.', sg: 'red-braided-cornrows-top-knot' },
+  { id: 'h_bbc', who: 'j', k: 'h', en: 'Blonde-Brown Side Part Curtains', t: 'ستارة شقراء', pr: 65, tb: 'M', mg: 'bbc', im: 'dx/hairstyles_blonde-brown-side-part-curtains', i: 'شعر Leon في Resident Evil. تُفتح من مجلة.' },
+  { id: 'h_pum', who: 'j', k: 'h', en: 'Platinum Undercut Mullet', t: 'ماليت بلاتيني', pr: 105, tb: 'M', mg: 'pum', im: 'dx/hairstyles_platinum-undercut-mullet', i: 'أشقر بلاتيني قصير من الأمام وطويل من الخلف: هكذا يلبس أهل Port Gellhorn.' },
+  { id: 'b_5oc', who: 'j', k: 'b', en: '5 O\'Clock Shadow', t: 'ذقن خفيف جداً', pr: 15, tb: 'T', all: 1, im: 'dx/hairstyles_5-oclock-shadow', i: 'أرخص تغيير في اللعبة، ويليق بكل شيء.', rb: 1 },
+  { id: 'b_lig', who: 'j', k: 'b', en: 'Light Growth', t: 'لحية خفيفة', pr: 23, tb: 'T', all: 1, im: 'dx/hairstyles_light-growth', i: 'لحية John Wick والكاوبوي.', rb: 1 },
+  { id: 'b_chv', who: 'j', k: 'b', en: 'Chevron Mustache', t: 'شارب عريض', pr: 31, tb: 'T', all: 1, im: 'dx/hairstyles_chevron-mustache', i: 'شارب الثمانينيات. مع نظارة مستديرة تكتمل العصابة.', rb: 1 },
+  { id: 'b_cow', who: 'j', k: 'b', en: 'Cowboy Horseshoe Mustache', t: 'شارب الكاوبوي', pr: 55, tb: 'M', mg: 'cow', im: 'dx/hairstyles_cowboy-horseshoe-mustache', i: 'شارب ينزل على الجانبين. لقبعة آرثر بالضبط.' },
+  { id: 'b_lum', who: 'j', k: 'b', en: 'Lumberjack', t: 'لحية الحطّاب', pr: 90, tb: 'M', mg: 'lum', im: 'yt/Kb5cpUEnlB8_3@600,60,620,620', i: 'أطول لحية في اللعبة. لا يبيعها أحد قبل أن تمسح المجلة.', sg: 'lumberjack' },
+
+  { id: 'h_gbb', who: 'l', k: 'h', en: 'Goddess Box Braids', t: 'ضفائر طويلة مفتوحة', pr: 210, tb: 'S', sl: ['cro', 'fab'], im: 'yt/OOrqjCtBSKg_2@455,40,560,560', i: 'ضفائر صغيرة تنزل منها خصلات مموجة. من أجمل ما يليق بلوسيا.', rb: 1 },
+  { id: 'h_wpb', who: 'l', k: 'h', en: 'Wavy High Ponytail & Braids', t: 'ذيل حصان مموج بضفيرتين', pr: 175, tb: 'S', sl: ['auc', 'clf', 'cla', 'gab', 'ony', 'oom'], im: 'dx/hairstyles_wavy-high-ponytail-braids', i: 'تتحرك مع الجري والريح أجمل من غيرها.', cl: 'Intense Red من Clip & Fade أو Pearl House.', rb: 1 },
+  { id: 'h_stb', who: 'l', k: 'h', en: 'Spiky Twin Buns', t: 'كعكتان شائكتان', pr: 142, tb: 'S', sl: ['clf'], im: 'dx/hairstyles_spiky-twin-buns', i: 'الشكل الذي يصوره كل اللاعبين. صالون واحد.', cl: 'Dusty Pink and Brown من Pearl House: جذور بنية وأطراف وردية.', rb: 1 },
+  { id: 'h_lsl', who: 'l', k: 'h', en: 'Long Straight & Loose Bun', t: 'طويل أملس بكعكة مرخية', pr: 191, tb: 'S', sl: ['clf'], im: 'dx/hairstyles_long-straight-loose-bun', i: 'شعر طقم سباق Nagasaki.', cl: 'Lilac Blue من Pearl House بـ $120.', rb: 1 },
+  { id: 'h_vol', who: 'l', k: 'h', en: 'Voluminous Curls', t: 'تجعيد كثيف', pr: 195, tb: 'S', sl: ['oom'], im: 'dx/hairstyles_voluminous-curls', i: 'شعر كثيف وحر، للبحر والسهرات.' },
+  { id: 'h_chb', who: 'l', k: 'h', en: 'Curly High Bun & Center Part', t: 'كعكة مجعدة عالية', pr: 146, tb: 'S', sl: ['aby', 'auc', 'clf', 'fab', 'gab', 'cla', 'ony', 'blb'], im: 'dx/hairstyles_curly-high-bun-center-part', i: 'أسهل تسريحة خاصة: ثمانية صالونات تعملها.', rb: 1 },
+  { id: 'h_bfc', who: 'l', k: 'h', en: 'Bun & Forehead Curl', t: 'كعكة بخصلة على الجبين', pr: 165, tb: 'S', sl: ['cro', 'ony'], im: 'dx/hairstyles_bun-forehead-curl', i: 'مشدودة وأنيقة، بخصلة واحدة مرسومة. للسهرات.', cl: 'Warm Platinum من Crosstown Cutz.' },
+  { id: 'h_brc', who: 'l', k: 'h', en: 'Braided Cornrows', t: 'ضفيرتان مشدودتان', pr: 95, tb: 'T', all: 1, im: 'dx/hairstyles_braided-cornrows', i: 'شعر Lara Croft. في كل الصالونات، وتناسب العمل والسرقات.', rb: 1 },
+  { id: 'h_spb', who: 'l', k: 'h', en: 'Side Part Curly Bob', t: 'بوب مجعد مائل', pr: 132, tb: 'S', sl: ['aby', 'per'], im: 'dx/hairstyles_side-part-curly-bob', i: 'قصير ومجعد ومائل: يليق بالبدلات.', rb: 1 },
+  { id: 'h_hlb', who: 'l', k: 'h', en: 'High Loose Bun & Wavy Framing', t: 'كعكة عالية بخصلات', pr: 125, tb: 'S', sl: ['auc', 'cla'], im: 'dx/hairstyles_high-loose-bun-wavy-framing', i: 'مرفوع بلا تكلف، وخصلات حول الوجه. مع الفستان الأسود.', rb: 1 },
+  { id: 'h_tlb', who: 'l', k: 'h', en: 'Tousled Lob & Bangs', t: 'متوسط مبعثر بغرة', pr: 70, tb: 'S', sl: ['cat', 'kur', 'lor', 'oom'], im: 'dx/hairstyles_tousled-lob-bangs', i: 'غرة وشعر على الكتف. للأيام العادية، وسعرها خفيف.', rb: 1 },
+  { id: 'h_slh', who: 'l', k: 'h', en: 'Straight Lob & Wide Headband', t: 'أملس بعصابة عريضة', pr: 62, tb: 'S', sl: ['aby', 'auc', 'cla', 'ony'], im: 'dx/hairstyles_straight-lob-wide-headband', i: 'العصابة تأتي معها بثلاثة ألوان: Black وTaupe وCedar.' },
+  { id: 'h_hps', who: 'l', k: 'h', en: 'High Ponytail & Loose Strands', t: 'ذيل حصان بخصلات', pr: 65, tb: 'S', sl: ['lor', 'pea'], im: 'dx/hairstyles_high-ponytail-loose-strands', i: 'شعر الدراجة والجاكيت. رخيصة وعملية.' },
+  { id: 'h_lil', who: 'l', k: 'h', en: 'Lilac-Brown 90s Beachy Waves', t: 'أمواج ليلكية', pr: 156, tb: 'M', mg: 'lil', im: 'yt/tfy92cSVUPk_2@470,60,560,560', i: 'بنفسجي فاتح مخلوط بالبني. أجمل ما تفتحه المجلات.', sg: 'lilac-brown-90s-beachy-waves' },
+  { id: 'h_ros', who: 'l', k: 'h', en: 'Rose High Twin Buns', t: 'كعكتان ورديتان', pr: 143, tb: 'M', mg: 'ros', im: 'yt/LWE4ho1Lafo_3@350,40,600,600', i: 'كعكتان عاليتان باللون الوردي، من غرفة موتيل.', sg: 'rose-high-twin-buns' },
+  { id: 'h_flo', who: 'l', k: 'h', en: 'Floral Bun & Wavy Framing', t: 'كعكة بالزهور', pr: 95, tb: 'M', mg: 'flo', im: 'yt/WmibVkyd9Xw_1@440,50,570,570', i: 'مشابك زهور بيضاء في الشعر. تظهر حين تدير الرأس.', sg: 'floral-bun-and-wavy-framing' }
+];
+window.LEO.hrt = [
+  ['كيف تغيّر الشعر', 'ادخل أي صالون (علامة المقص على الخريطة) وكلّم Stylist، ثم Hairstyle. الأقسام فوق: Signature وStandard وMagazine Styles.', 'https://www.powerpyx.com/gta-6-all-hair-beauty-salon-locations/'],
+  ['كل تغيير بثمنه', 'إذا رجعت إلى تسريحة قديمة تدفع من جديد. رتّب الملابس أولاً.', 'https://gtaculture.com/guides/gta-6-best-outfits'],
+  ['المجلات تُمسح مرة واحدة', 'اقترب من المجلة، افتح WAiNK وامسحها. بعدها تجد التسريحة في Magazine Styles وتدفع ثمنها.', 'https://www.gtaboom.com/gta-6-style-magazine-locations-9eb6'],
+  ['مكياج لوسيا يذوب', 'إذا طال السهر يتلطخ، ويظهر في المشاهد. جدّده قبل المهمة.', 'https://gta6.house/guides/gta-6-best-hairstyles-makeup-nails-locations']
+];

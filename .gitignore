@@ -1,0 +1,49 @@
+# التطبيق المبني والأرشيفات: مخرجات بناء
+leonida/
+leonida-*.zip
+__pycache__/
+*.pyc
+node_modules/
+leonida-src/shots/
+leonida-src/rr/
+leonida-src/ev.js
+
+# الصور والصوت: لا تُرفع (ملك لأصحابها)
+*.webp
+*.jpg
+*.jpeg
+*.png
+*.img
+*.npy
+*.mp3
+*.f32
+leonida-src/cl/
+leonida-src/gl/
+leonida-src/kart/
+leonida-src/n6/im/
+leonida-src/ev/im/
+leonida-src/ev/yt/
+leonida-src/ev/yt2/
+
+# بيانات خام من مواقع أخرى
+leonida-src/ev/*.json
+leonida-src/n6/*.json
+leonida-src/imeta.json
+leonida-src/vinfo.json
+leonida-src/vlist.json
+leonida-src/paths.json
+
+# خاص: يبقى عند صاحبه
+CLAUDE.local.md
+leonida-src/pc.js
+leonida-src/n6/priv.py
+leonida-src/pcui.js
+leonida-src/pt.js
+leonida-src/gl.js
+leonida-src/glui.js
+
+# أسرار: لا تُحفظ أبداً
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,32 @@
+/* أسرار ليونيدا: ليل فايس سيتي. كل نوع يلوّن عالمه بـ --c، وتدرج الغروب للأفعال فقط */
+:root{color-scheme:dark;--bg:#071512;--bg2:#0f2620;--card:#16342b;--line:rgba(255,236,245,.15);--ink:#fff8ea;--dim:#c6d6cb;--pink:#ff7382;--pe:#f2cd8d;--code:#ffd95e;--ok:#5fe3a1;--te:#5fe3a1;--sun:linear-gradient(100deg,#f8e4b2,#dcae62 52%,#f1cf8c);--br:#e9bf78;--brl:rgba(233,191,120,.34);--side:0px;--d:"Reem Kufi","IBM Plex Sans Arabic","Segoe UI",sans-serif;--b:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--n:Limelight,Anton,serif;--cd:Anton,Impact,"Arial Narrow",sans-serif;--s:Yellowtail,"Segoe Script",cursive;--nav:78px;--top:0px;--pad:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%;background:#071512}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:450 17.5px/1.75 var(--b);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:var(--pe)}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--pe);outline-offset:3px;border-radius:8px}
+#view:focus{outline:0}
+svg.ic{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.3em}
+.ltr{direction:ltr;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+/* أزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 22px;border-radius:18px;font-weight:700;font-size:18px;line-height:1.4;background:var(--bg2);border:0;transition:transform .15s,filter .2s;text-decoration:none;color:var(--ink);text-align:center}
+.btn:hover{filter:brightness(1.18)}
+.btn:active{transform:scale(.96)}
+.btn.hot{background:var(--sun);color:#33031b}
+.btn.ghost{background:rgba(25,9,48,.72)}
+.btn.on{background:var(--ok);color:#06301d}
+.btn.fav.on{background:var(--pink);color:#33031b}
+.btn.sm{min-height:48px;padding:6px 17px;font-size:17px;border-radius:16px}
+.btn[disabled]{opacity:.75;cursor:progress}
+.icb{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--bg2);flex:none}
+.icb svg{margin:0}
+.icb:hover{filter:brightness(1.2)}
+.icb.on{background:var(--pink);color:#33031b}

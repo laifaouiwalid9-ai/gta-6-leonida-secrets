@@ -1,0 +1,45 @@
+17 c=y:0J1LcHfeyr4:1 s=-,@63:4,-,1,y:0J1LcHfeyr4:1,y:0J1LcHfeyr4:2
+21 x=* c=g0 s=g1,g2,g4,g7,g8,g11 +g3,g5,g6,g9,g10,g12
+22 x=* c=g0 s=g2,g3,g4,g6,g9 +g5,g7
+24 x=3 c=2 s=-,1,2,-
+40 c=y:8w6BuYDUo1s:3 s=2,3,0,y:EvwfSvId85s:3,y:8w6BuYDUo1s:3
+63 x=3,5 c=0 s=0,4,y:q3dTvq5hJWk:3,y:yi9cHiuqL8c:2,-
+68 x=3,4,5 c=y:bSG6is_pH18:1 s=0,y:bSG6is_pH18:2,1,-
+70 c=y:d9LtlbyGgyY:1 s=-,1,y:d9LtlbyGgyY:2,0
+75 x=3 c=5 s=g1,0,g2,4,5,g5,g0 +g3,g4
+86 x=* c=g0 s=g1,g21,g2,g25,g28,g30,g37 +g22,g23,g27,g35,g36,g4,g5,g6,g7,g8,g9,g10,g11,g12,g13,g14,g15,g16,g17,g18,g19,g20
+88 x=1 c=g0 s=g1,g2,g4,g0 +g3
+92 c=0 s=0,1,-
+94 c=g0 s=g1,1,g0,5,g3 +g2
+96 x=1,4,5,6 c=g0 s=3,2,0,g0
+108 x=* c=g0 s=g4,g5,g7,g10,g2,g14 +g3,g6,g9,g11,g13,g15
+114 x=* c=g1 s=g0,g2,g5,g7,g8 +g3,g4,g6
+115 x=* c=g0 s=g1,g2,g4,g8,g5,g10 +g3,g6,g7,g9
+116 x=0,3 c=g0 s=4,g1,g2,g3,1,g4 +2
+121 x=3,4 c=2 s=g9,0,1,2,- 
+122 x=* c=g0 s=g3,g5,g8,g4,g9 +g1,g2,g6,g7,g10
+127 x=* c=g3 s=g1,g3,g4,g5 +g2,g0
+128 x=* c=g0 s=g2,g4,g5,g6,g9,g8 +g1,g3,g7
+133 x=* c=g0 s=g1,g2,g3,g4,g5,g7 +g6,g8
+155 x=4 c=1 s=0,2,1,3,5 +6
+158 x=* c=y:e7kT7-e9trc:1 s=y:e7kT7-e9trc:1,-,y:e7kT7-e9trc:3,y:QFFYBj2rE2A:2,y:HibqTdmXEo8:1 +y:r80SUyxMaCs:2
+159 x=2 c=3 s=-,1,4,3,0
+161 c=4 s=4,@79:2,y:q3dTvq5hJWk:1,-
+162 c=@244:2 s=3,2,1,-
+164 x=* c=g0 s=g2,g3,g4,g5,g7,g8 +g1,g6
+171 c=y:xZRVqsgJbRY:3 s=y:xZRVqsgJbRY:1,2,-,-,y:xZRVqsgJbRY:3
+174 x=0,1 c=y:PcaqLCqtQ3g:1 s=y:PcaqLCqtQ3g:1,y:KO0JYTcm8s4:2,y:KO0JYTcm8s4:1
+179 x=0,1,2 c=y:gZxMUBpzmcs:1 s=0,y:gZxMUBpzmcs:1,y:3iBGRZQef5U:1,y:3iBGRZQef5U:2
+205 x=* c=g0 s=g1,g2,g3,g4,g5,g6
+233 x=* c=y:p4C59-fV-e8:3 s=y:LyD7K6GBWv0:3,y:p4C59-fV-e8:3,y:x3KE8BQBGrQ:1
+240 x=0 c=y:1yNU67jT-6E:2 s=y:1yNU67jT-6E:2,2,3,-,-
+252 c=3 s=3,2,1,-
+255 x=* c=g0 s=g24,g16,g21,g2,g7,g57 +g10,g13,g30,g32,g37,g40,g46,g52,g60
+260 c=y:BbMuNyQ8oCc:3 s=2,0,y:BbMuNyQ8oCc:3
+264 x=2 c=y:YavQk-028dU:2 s=1,y:YavQk-028dU:2,-
+268 c=y:AEmivWuLyWM:1 s=0,y:AEmivWuLyWM:1,y:bbiMzpwwgoI:2,y:bbiMzpwwgoI:3
+269 x=0 c=1 s=y:Zum--3xvUTU:1,-,-,y:Krmr6st3-Qg:3
+271 x=* c=g2 s=g2,g0,h0,h2,g4 +g1,h1,h3,h4
+272 x=1 c=0 s=y:jTyOucBxcKI:3,0,y:pM0eOQSi2oM:3,y:oVD9tscTbwA:2
+274 c=2 s=g1,0,g3,g2 +g0,g4
+276 x=0 c=y:Itts8GKPhJc:1 s=1,y:ArNbEbHt7Q0:1,y:ArNbEbHt7Q0:2,y:Itts8GKPhJc:1

@@ -1,0 +1,11 @@
+/* إصلاحات المراجعة */
+@media(min-width:560px) and (max-width:979px){.pch{padding-top:104px}}
+.hd>a{min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px}
+.ghm{margin-top:26px}
+@media(min-width:980px){.ghm{margin-top:34px}}
+.wm{min-height:44px;display:inline-flex;align-items:center}
+.nav .lk .xl{display:none!important}
+@media(min-width:1421px){.nav{gap:26px}.nav .ns{min-width:220px}}
+@media(min-width:980px) and (max-width:1090px){.nav{gap:12px}.nav .ns{flex:0 1 146px;min-width:0}}
+@media(min-width:980px) and (max-width:1010px){.nav .ns{flex-basis:126px}}
+.dl dd a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
