@@ -3,7 +3,7 @@
 
 ================  بالعربية  ================
 برنامج Windows:
- 1. فك الضغط عن الملف كاملاً (زر الفأرة الأيمن ثم Extract All). لا تشغّله من داخل الملف المضغوط.
+ 1. ضع الجزأين part1 وpart2 في نفس المجلد. زر الفأرة الأيمن على part1 ثم Extract Here (WinRAR أو 7-Zip). لا تشغّله من داخل الملف المضغوط.
  2. افتح المجلد واضغط مرتين على LeonidaSecrets.exe
  3. إذا ظهرت نافذة زرقاء من Windows، فالسبب أن البرنامج جديد وغير موقّع: اضغط More info ثم Run anyway.
  4. اختر لغتك: العربية أو English.
@@ -14,7 +14,7 @@
 
 ================  English  ================
 Windows program:
- 1. Unzip the whole file (right click, then Extract All). Do not run it from inside the zip.
+ 1. Put part1 and part2 in the same folder. Right click part1, then Extract Here (WinRAR or 7-Zip). Do not run it from inside the archive.
  2. Open the folder and double click LeonidaSecrets.exe
  3. If Windows shows a blue window, it is because the program is new and not signed: press More info, then Run anyway.
  4. Pick your language: العربية or English.

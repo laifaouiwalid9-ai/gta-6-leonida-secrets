@@ -8,7 +8,12 @@
 
 تصميم **وليد العيفاوي**، مصمم جزائري · Designed by **Walid Laifaoui**, Algerian designer
 
-### [⬇️ Windows](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/releases/latest/download/Leonida-Secrets-Windows.zip) &nbsp;·&nbsp; [⬇️ Web (Windows / Mac / Linux)](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/releases/latest/download/Leonida-Secrets-Web.zip)
+## ⬇️ التحميل · Download
+
+| | الملف · File | |
+|:---:|:---:|:---:|
+| 🖥️ **برنامج Windows**<br>Windows program | **[⬇️ الجزء 1 · Part 1](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part1.rar)**<br>**[⬇️ الجزء 2 · Part 2](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part2.rar)** | RAR، نزّل الجزأين معاً · get both parts<br>99 + 91 MB |
+| 🌐 **نسخة المتصفح**<br>Browser version | **[⬇️ ملف واحد · One file](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Web.rar)** | RAR، لـ Windows وMac وLinux<br>84 MB |
 
 [العربية](#العربية) · [English](#english)
 
@@ -58,11 +63,12 @@
 ### التثبيت
 
 **برنامج Windows**
-1. نزّل [Leonida-Secrets-Windows.zip](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/releases/latest/download/Leonida-Secrets-Windows.zip) وفك الضغط كاملاً.
-2. اضغط مرتين على `LeonidaSecrets.exe`.
-3. إذا ظهرت نافذة زرقاء من Windows، فلأن البرنامج جديد وغير موقّع: اضغط **More info** ثم **Run anyway**.
+1. نزّل الجزأين: [الجزء 1](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part1.rar) و[الجزء 2](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part2.rar)، وضعهما في نفس المجلد.
+2. زر الفأرة الأيمن على **part1** ثم **Extract Here** ببرنامج WinRAR أو 7-Zip. الجزء الثاني يدخل وحده.
+3. افتح المجلد واضغط مرتين على `LeonidaSecrets.exe`.
+4. إذا ظهرت نافذة زرقاء من Windows، فلأن البرنامج جديد وغير موقّع: اضغط **More info** ثم **Run anyway**.
 
-**نسخة المتصفح**: نزّل [Leonida-Secrets-Web.zip](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/releases/latest/download/Leonida-Secrets-Web.zip)، فك الضغط، وافتح `index.html`.
+**نسخة المتصفح**: نزّل [الملف](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Web.rar)، فك الضغط، وافتح `index.html`.
 
 ### اربط حفظك
 
@@ -110,11 +116,12 @@ You walk around Leonida without knowing you just passed a hidden safe, a car tha
 ### Install
 
 **Windows program**
-1. Download [Leonida-Secrets-Windows.zip](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/releases/latest/download/Leonida-Secrets-Windows.zip) and unzip the whole file.
-2. Double click `LeonidaSecrets.exe`.
-3. If Windows shows a blue window, it is because the program is new and not signed: press **More info**, then **Run anyway**.
+1. Download both parts, [part 1](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part1.rar) and [part 2](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part2.rar), into the same folder.
+2. Right click **part1**, then **Extract Here** with WinRAR or 7-Zip. Part 2 joins by itself.
+3. Open the folder and double click `LeonidaSecrets.exe`.
+4. If Windows shows a blue window, it is because the program is new and not signed: press **More info**, then **Run anyway**.
 
-**Browser version**: download [Leonida-Secrets-Web.zip](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/releases/latest/download/Leonida-Secrets-Web.zip), unzip it, and open `index.html`.
+**Browser version**: download [the file](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Web.rar), extract it, and open `index.html`.
 
 ### Link your save
 
