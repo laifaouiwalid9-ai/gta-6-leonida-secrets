@@ -64,7 +64,7 @@
 
 **برنامج Windows**
 1. نزّل الجزأين: [الجزء 1](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part1.rar) و[الجزء 2](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part2.rar)، وضعهما في نفس المجلد.
-2. زر الفأرة الأيمن على **part1** ثم **Extract Here** ببرنامج WinRAR أو 7-Zip. الجزء الثاني يدخل وحده.
+2. زر الفأرة الأيمن على **part1** ثم **Extract Here** ببرنامج WinRAR أو &lrm;7-Zip&lrm;. الجزء الثاني يدخل وحده.
 3. افتح المجلد واضغط مرتين على `LeonidaSecrets.exe`.
 4. إذا ظهرت نافذة زرقاء من Windows، فلأن البرنامج جديد وغير موقّع: اضغط **More info** ثم **Run anyway**.
 
