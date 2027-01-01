@@ -13,6 +13,7 @@
 | | الملف · File | |
 |:---:|:---:|:---:|
 | 🖥️ **برنامج Windows**<br>Windows program | **[⬇️ الجزء 1 · Part 1](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part1.rar)**<br>**[⬇️ الجزء 2 · Part 2](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Windows.part2.rar)** | RAR، نزّل الجزأين معاً · get both parts<br>99 + 91 MB |
+| 📱 **أندرويد** 🆕<br>Android, new | **[⬇️ ملف APK · APK file](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Android.apk)** | أندرويد 7 أو أحدث · Android 7 or newer<br>85 MB |
 | 🌐 **نسخة المتصفح**<br>Browser version | **[⬇️ ملف واحد · One file](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Web.rar)** | RAR، لـ Windows وMac وLinux<br>84 MB |
 
 [العربية](#العربية) · [English](#english)
@@ -60,6 +61,12 @@
 <img src="docs/ar-events.jpg" width="49%" alt="أحداث الطريق"> <img src="docs/ar-clothes.jpg" width="49%" alt="الملابس">
 <img src="docs/ar-keys.jpg" width="49%" alt="أزرار الكيبورد في الشرح"> <img src="docs/ar-save.jpg" width="49%" alt="اربط حفظك">
 
+### 📱 جديد: نسخة أندرويد
+
+كل التطبيق في هاتفك، بالعربية والإنجليزية، ويعمل بلا إنترنت.
+
+<img src="docs/android-ar-home.jpg" width="24%" alt="الرئيسية في الهاتف"> <img src="docs/android-ar-map.jpg" width="24%" alt="الخريطة في الهاتف">
+
 ### التثبيت
 
 **برنامج Windows**
@@ -67,6 +74,13 @@
 2. زر الفأرة الأيمن على **part1** ثم **Extract Here** ببرنامج WinRAR أو &lrm;7-Zip&lrm;. الجزء الثاني يدخل وحده.
 3. افتح المجلد واضغط مرتين على `LeonidaSecrets.exe`.
 4. إذا ظهرت نافذة زرقاء من Windows، فلأن البرنامج جديد وغير موقّع: اضغط **More info** ثم **Run anyway**.
+
+**أندرويد**
+1. افتح هذه الصفحة في هاتفك ونزّل [ملف APK](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Android.apk).
+2. افتح الملف ووافق على التثبيت من هذا المصدر.
+3. إذا نبّهك Play Protect، فلأن التطبيق ليس من متجر Play: اختر المتابعة ثم التثبيت.
+
+النسخة جديدة، فإذا وجدت خطأ [أخبرنا هنا](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/issues) مع نوع هاتفك.
 
 **نسخة المتصفح**: نزّل [الملف](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Web.rar)، فك الضغط، وافتح `index.html`.
 
@@ -113,6 +127,12 @@ You walk around Leonida without knowing you just passed a hidden safe, a car tha
 <img src="docs/en-events.jpg" width="49%" alt="Road events"> <img src="docs/en-clothes.jpg" width="49%" alt="Clothes">
 <img src="docs/en-keys.jpg" width="49%" alt="Keyboard keys in the guides"> <img src="docs/en-save.jpg" width="49%" alt="Link your save">
 
+### 📱 New: the Android version
+
+The whole app on your phone, in Arabic and English, and it works offline.
+
+<img src="docs/android-en-home.jpg" width="24%" alt="Home on a phone"> <img src="docs/android-en-map.jpg" width="24%" alt="Map on a phone">
+
 ### Install
 
 **Windows program**
@@ -120,6 +140,13 @@ You walk around Leonida without knowing you just passed a hidden safe, a car tha
 2. Right click **part1**, then **Extract Here** with WinRAR or 7-Zip. Part 2 joins by itself.
 3. Open the folder and double click `LeonidaSecrets.exe`.
 4. If Windows shows a blue window, it is because the program is new and not signed: press **More info**, then **Run anyway**.
+
+**Android**
+1. Open this page on your phone and download [the APK file](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Android.apk).
+2. Open the file and allow installing from this source.
+3. If Play Protect warns you, it is because the app is not from the Play Store: choose to continue, then install.
+
+This version is new. If you find a mistake, [tell us here](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/issues) with your phone model.
 
 **Browser version**: download [the file](https://github.com/laifaouiwalid9-ai/gta-6-leonida-secrets/raw/download/Leonida-Secrets-Web.rar), extract it, and open `index.html`.
 
