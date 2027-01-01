@@ -170,7 +170,9 @@ m = m[:i] + """    /* أماكن أزرار الخريطة: لا يوضع اسم
       const t = Date.now(), c = this._c; if (c && c.w === this.w && c.h === this.h && t - c.t < 600) return c.b.slice();
       const o = this.el.getBoundingClientRect(), b = [...(this.el.parentElement || this.el).querySelectorAll('.m-side,.m-top,.scale,.zz')].map(e => e.getBoundingClientRect()).filter(r => r.width && r.height && r.width < this.w).map(r => [(r.left + r.right) / 2 - o.left, (r.top + r.bottom) / 2 - o.top, r.width / 2 + 4, r.height / 2 + 4]);
       const sc = (this.el.parentElement || this.el).querySelector('.scale'), N = document.getElementById('nav'); if (sc && sc.offsetWidth) { const r = sc.getBoundingClientRect(), L = r.left - o.left < this.w / 2; b.push([L ? r.left - o.left + 75 : r.right - o.left - 75, (r.top + r.bottom) / 2 - o.top, 80, r.height / 2 + 4]); }
-      if (N && N.offsetWidth) { const r = N.getBoundingClientRect(); if (r.top > innerHeight / 2) b.push([this.w / 2, r.bottom - o.top, this.w, r.height + 2], [this.w / 2, r.top - o.top, 50, 36]); }
+      if (N && N.offsetWidth) { const r = N.getBoundingClientRect(); if (r.top > innerHeight / 2) b.push([this.w / 2, r.bottom - o.top, this.w, r.height + 16], [this.w / 2, r.top - o.top, 50, 36]); }
+      /* لا شيء فوق خانة البحث: هناك كاميرا الهاتف والساعة */
+      const mt = (this.el.parentElement || this.el).querySelector('.m-top'); if (mt && mt.offsetWidth && this.w < 980) { const e = mt.getBoundingClientRect().bottom - o.top; b.push([this.w / 2, e / 2, this.w, e / 2 + 2]); }
       this._c = { w: this.w, h: this.h, t, b }; return b.slice();
     }
     names(g) {
@@ -181,12 +183,15 @@ m = m[:i] + """    /* أماكن أزرار الخريطة: لا يوضع اسم
         if (!H && (hood ? (s < .13 || s > 1.6) : (s > 1.1 || (!big && n * s < 1.5)))) continue;
         const [X, Y] = this.px(x, y); if (X < -80 || Y < -30 || X > this.w + 80 || Y > this.h + 30) continue;
         const f = H ? 21 : hood ? 15 : clamp((big ? 11.5 : 11) + Math.log2(n) * .45 + s * 26, 14.5, vb ? 26 : 22), bw = en.length * f * .29 + 8, bh = f * .66;
-        const clear = (p, q) => !used.some(u => Math.abs(u[0] - p) < u[2] + bw && Math.abs(u[1] - q) < u[3] + bh), free = ([p, q]) => clear(p, q) && !(this.vis || []).some(v => { const r = v.cl ? 23 : 16; return Math.abs(v.X - p) < bw + r && Math.abs((v.cl ? v.Y : v.Y - 16) - q) < bh + r; });
+        const inn = (p, q) => q > bh + 3 && q < this.h - bh - 3 && p > bw && p < this.w - bw, clear = (p, q) => inn(p, q) && !used.some(u => Math.abs(u[0] - p) < u[2] + bw && Math.abs(u[1] - q) < u[3] + bh), hit = ([p, q], z) => (this.vis || []).filter(v => { const r = (v.cl ? 23 : 16) - z; return Math.abs(v.X - p) < bw + r && Math.abs((v.cl ? v.Y : v.Y - 16) - q) < bh + r; }).length, free = (q, z) => clear(q[0], q[1]) && !hit(q, z || 0);
         /* الاسم قرب مدينته، ولا يغطي أي علامة. إذا لم يجد مكاناً قربها ابتعد قليلاً وربطه خط بها */
-        const C = [0, 22, -22, 40, -40, 58, -58].map(o => [X, Y + o]); if (big && !H) for (const k of [1, 1.6, 2.3, 3, 3.8, 4.8, 6]) for (const [i, j] of [[1, 0], [-1, 0], [1, .8], [-1, .8], [1, -.8], [-1, -.8], [0, 1.6], [0, -1.6]]) C.push([clamp(X + i * (bw + 22) * k, bw + 6, this.w - bw - 6), Y + j * 34 * k]);
-        let Q = C.find(free), up = H; if (!Q && (big || H)) { Q = [0, 20, -20, 40, -40].map(o => [X, Y + o]).find(q => clear(...q)); up = true; } if (!Q) continue; const [A, B] = Q; used.push([A, B, bw, bh]);
+        const C = [0, 22, -22, 40, -40, 58, -58].map(o => [X, Y + o]); if (big && !H) for (const d of [34, 48, 62, 78, 96, 116, 138, 162, 188]) for (let i = 0; i < 16; i++) { const a = [0, 8, 1, 15, 7, 9, 2, 14, 6, 10, 3, 13, 5, 11, 4, 12][i] * Math.PI / 8; C.push([clamp(X + Math.cos(a) * (bw + d), bw + 6, this.w - bw - 6), Y + Math.sin(a) * (bh + d)]); }
+        /* الخط لا يمر فوق اسم آخر ولا فوق زر */
+        const end = ([p, q]) => [p > X + bw ? p - bw : p < X - bw ? p + bw : p, q > Y + bh ? q - bh : q < Y - bh ? q + bh : q], line = Q => { if (Math.hypot(Q[0] - X, Q[1] - Y) <= 62) return true; const [e, f] = end(Q); for (let i = 1; i < 12; i++) { const x = X + (e - X) * i / 12, y = Y + (f - Y) * i / 12; if (used.some(u => Math.abs(u[0] - x) < u[2] && Math.abs(u[1] - y) < u[3])) return false; } return true; };
+        let Q = C.find(q => free(q) && line(q)) || C.find(q => free(q, 6) && line(q)), up = H;
+        if (!Q && (big || H)) { let m = 9; for (const q of C) { if (!clear(q[0], q[1]) || !line(q)) continue; const n = hit(q, 8); if (n < m) { m = n; Q = q; } if (!n) break; } up = true; } if (!Q) continue; const [A, B] = Q; used.push([A, B, bw, bh]);
         if (up) { this.late.push([en, A, B, f, H]); continue; }
-        if (Math.hypot(A - X, B - Y) > 62) { g.beginPath(); g.moveTo(X, Y); g.lineTo(A > X + bw ? A - bw : A < X - bw ? A + bw : A, B > Y + bh ? B - bh : B < Y - bh ? B + bh : B); g.lineWidth = 3.5; g.strokeStyle = 'rgba(16,28,60,.6)'; g.stroke(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); }
+        if (Math.hypot(A - X, B - Y) > 62) { g.beginPath(); g.moveTo(X, Y); g.lineTo(...end(Q)); g.lineWidth = 3.5; g.strokeStyle = 'rgba(16,28,60,.6)'; g.stroke(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); }
         g.font = (hood ? '600 ' : '700 ') + f + 'px "IBM Plex Sans Arabic",sans-serif'; g.strokeStyle = this.night ? 'rgba(18,9,40,.92)' : 'rgba(16,28,60,.85)'; g.lineWidth = 4.5; g.strokeText(en, A, B); g.fillStyle = hood ? '#ffe3c4' : '#fff'; g.fillText(en, A, B);
       }
     }
@@ -213,7 +218,7 @@ h = h.replace('<div class="scene" id="scene" aria-hidden="true"></div>', '<pictu
 h = h.replace('<div id="over"></div>', '<button id="bk" class="bk" data-back aria-label="رجوع" hidden></button>\n<div id="over"></div>'); assert 'id="bk"' in h
 h = h.replace('</head>', '<link rel="icon" type="image/png" href="img/icon.png">\n<link rel="artifact-thumbnail" href="thumb.jpg">\n<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>\n</head>')
 h = h.replace('مع دخولية سينمائية', 'مع مشهد افتتاحي من اللعبة')
-h = h.replace('<p class="kick">دليل عربي غير رسمي للاعبي GTA VI</p>', '<span class="mu0"><button class="kick mus0" id="sn0"></button></span>'); assert 'id="sn0"' in h
+h = h.replace('<p class="kick">دليل عربي غير رسمي للاعبي GTA VI</p>', '<span class="mu0"><button class="kick mus0" id="sn0"></button></span>\n    <p class="mk"><b>تصميم وليد العيفاوي</b><span>مصمم جزائري · Walid Laifaoui</span></p>'); assert 'id="sn0"' in h
 assert '164' not in h, re.findall(r'.{30}164.{30}', h)
 open(L + 'index.html', 'w').write(h)
 print('ok', left, len(s), len(N))

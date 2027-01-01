@@ -188,7 +188,7 @@ const MapCore = (() => {
       const V = this.vis = [], s = this.s, cl = s < .42 && !this.o.nocluster, on = [];
       for (const p of this.pins) { const [X, Y] = this.px(p.x, p.y); if (X > -40 && Y > -40 && X < this.w + 40 && Y < this.h + 50) on.push({ X, Y, p }); }
       if (cl) {
-        const R = this.w < 500 ? 32 : 36;
+        const R = this.w < 500 ? (s < .07 ? 45 : 36) : 36;
         for (const q of on) {
           if (q.p === this.sel) { V.push(q); continue; }
           const c = V.find(v => v.p !== this.sel && Math.hypot(v.X - q.X, v.Y - q.Y) < R);
