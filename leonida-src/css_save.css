@@ -14,3 +14,4 @@
 @media(prefers-reduced-motion:reduce){.live .svl i{animation:none}}
 .bn[data-f=save] .bim{background-image:url(img/h_codes.webp);background-position:50% 22%}
 .padb{margin:4px 0 18px}.padb .note{margin-top:10px}.padb .pads button{white-space:nowrap}@media(max-width:420px){.padb .pads button{padding-inline:10px;font-size:16px}}
+.droid [data-sv=files],.droid .sdf,.droid .svp .pths,.droid .svp .pths+.note{display:none}.droid .svp .fh:has(+.pths){display:none}

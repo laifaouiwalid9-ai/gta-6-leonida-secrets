@@ -165,8 +165,16 @@ mr("  const tile = key => fetch('map/' + key + '.webp').then(r => { if (!r.ok) t
 mr("init(t) { T = new Set(t);", "warm(L) { L.forEach(k => T.has(k) && !bmp.has(k) && want(k)); }, init(t, p) { T = new Set(t); P = new Set(p || []);")
 # English place names, exactly as in the game; big towns are always readable
 i = m.index('    names(g) {'); j = m.index('    areas(g, t) {')
-m = m[:i] + """    names(g) {
-      const s = this.s; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const used = []; this.late = [];
+m = m[:i] + """    /* أماكن أزرار الخريطة: لا يوضع اسم تحتها */
+    ctl() {
+      const t = Date.now(), c = this._c; if (c && c.w === this.w && c.h === this.h && t - c.t < 600) return c.b.slice();
+      const o = this.el.getBoundingClientRect(), b = [...(this.el.parentElement || this.el).querySelectorAll('.m-side,.m-top,.scale,.zz')].map(e => e.getBoundingClientRect()).filter(r => r.width && r.height && r.width < this.w).map(r => [(r.left + r.right) / 2 - o.left, (r.top + r.bottom) / 2 - o.top, r.width / 2 + 4, r.height / 2 + 4]);
+      const sc = (this.el.parentElement || this.el).querySelector('.scale'), N = document.getElementById('nav'); if (sc && sc.offsetWidth) { const r = sc.getBoundingClientRect(), L = r.left - o.left < this.w / 2; b.push([L ? r.left - o.left + 75 : r.right - o.left - 75, (r.top + r.bottom) / 2 - o.top, 80, r.height / 2 + 4]); }
+      if (N && N.offsetWidth) { const r = N.getBoundingClientRect(); if (r.top > innerHeight / 2) b.push([this.w / 2, r.bottom - o.top, this.w, r.height + 2], [this.w / 2, r.top - o.top, 50, 36]); }
+      this._c = { w: this.w, h: this.h, t, b }; return b.slice();
+    }
+    names(g) {
+      const s = this.s; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const used = this.ctl(); this.late = [];
       const L = this.labels.filter(b => b[0] !== this.hot).sort((a, b) => a[5] - b[5] || b[4] - a[4]), hot = this.labels.find(b => b[0] === this.hot); if (hot) L.unshift(hot);
       for (const [en, , x, y, n, hood] of L) {
         const H = en === this.hot, big = !hood && n >= 85, vb = en === 'Vice City';
@@ -175,7 +183,7 @@ m = m[:i] + """    names(g) {
         const f = H ? 21 : hood ? 15 : clamp((big ? 11.5 : 11) + Math.log2(n) * .45 + s * 26, 14.5, vb ? 26 : 22), bw = en.length * f * .29 + 8, bh = f * .66;
         const clear = (p, q) => !used.some(u => Math.abs(u[0] - p) < u[2] + bw && Math.abs(u[1] - q) < u[3] + bh), free = ([p, q]) => clear(p, q) && !(this.vis || []).some(v => { const r = v.cl ? 23 : 16; return Math.abs(v.X - p) < bw + r && Math.abs((v.cl ? v.Y : v.Y - 16) - q) < bh + r; });
         /* الاسم قرب مدينته، ولا يغطي أي علامة. إذا لم يجد مكاناً قربها ابتعد قليلاً وربطه خط بها */
-        const C = [0, 22, -22, 40, -40, 58, -58].map(o => [X, Y + o]); if (big && !H) for (const k of [1, 1.6, 2.3, 3]) for (const [i, j] of [[1, 0], [-1, 0], [1, .8], [-1, .8], [1, -.8], [-1, -.8], [0, 1.6], [0, -1.6]]) C.push([clamp(X + i * (bw + 22) * k, bw + 6, this.w - bw - 6), Y + j * 34 * k]);
+        const C = [0, 22, -22, 40, -40, 58, -58].map(o => [X, Y + o]); if (big && !H) for (const k of [1, 1.6, 2.3, 3, 3.8, 4.8, 6]) for (const [i, j] of [[1, 0], [-1, 0], [1, .8], [-1, .8], [1, -.8], [-1, -.8], [0, 1.6], [0, -1.6]]) C.push([clamp(X + i * (bw + 22) * k, bw + 6, this.w - bw - 6), Y + j * 34 * k]);
         let Q = C.find(free), up = H; if (!Q && (big || H)) { Q = [0, 20, -20, 40, -40].map(o => [X, Y + o]).find(q => clear(...q)); up = true; } if (!Q) continue; const [A, B] = Q; used.push([A, B, bw, bh]);
         if (up) { this.late.push([en, A, B, f, H]); continue; }
         if (Math.hypot(A - X, B - Y) > 62) { g.beginPath(); g.moveTo(X, Y); g.lineTo(A > X + bw ? A - bw : A < X - bw ? A + bw : A, B > Y + bh ? B - bh : B < Y - bh ? B + bh : B); g.lineWidth = 3.5; g.strokeStyle = 'rgba(16,28,60,.6)'; g.stroke(); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke(); }

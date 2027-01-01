@@ -56,3 +56,6 @@ leonida-src/sv/paths.json
 !docs/icon.png
 !leonida-src/icon/*.png
 leonida-src/pub/private.txt
+leonida-src/android/sign/
+*.jks
+*.apk

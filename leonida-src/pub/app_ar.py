@@ -53,6 +53,10 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-desk]') |
     r("const inApp = !!window.claude || window.self !== window.top || /claude/.test(location.hostname);","const inApp = window.self !== window.top;")
     rx(r"if \(window\.claude\?\.use\) window\.claude\.use\('tts'\)[^\n]*\n","")
     r("كلها تناسب الفصل الذي أنت فيه","مجرّبة بعد آخر تحديث"); r("cp: 3, snd: 1","cp: 1, snd: 1"); r("else if (S.cp > 5) S.cp = 3;","else if (S.cp > 5) S.cp = 1;"); r(" && !(e.n === 75 && S.cp <= 3)","")
+    # ---- on Android a video opens in the YouTube app itself
+    r("const canEmbed = !inApp && /^http/.test(location.protocol);","const canEmbed = !inApp && /^http/.test(location.protocol) && !/LeonidaAndroid/.test(navigator.userAgent);")
+    # ---- Android back button: 1 = handled inside the app, 0 = leave it
+    r("function goBack() {","window.leoBack = () => { if ($('#app').hidden) { const k = $('#intro .sk'); if (k) { k.click(); return 1; } return 0; } if (over() || cur !== 'home') { goBack(); return 1; } return 0; };\nfunction goBack() {")
     # ---- glitches: pictures one by one
     a=s.index("/* أغلفة الجليتشات كلها"); b=s.index("const gfind ="); 
     s=s[:a]+r"""const gput = x => { const g = GID[x.dataset.gx]; if (g) { x.style.cssText += ';' + imS(GX[g.id].cv[0]); x.removeAttribute('data-gx'); } };

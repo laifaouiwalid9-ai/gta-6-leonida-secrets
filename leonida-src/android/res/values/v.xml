@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app">Leonida Secrets</string>
+  <string name="old">Please update “Android System WebView” from the Play Store for the best result.</string>
+  <color name="bg">#071512</color>
+  <color name="ic">#0C4636</color>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:navigationBarColor">@color/bg</item>
+    <item name="android:colorAccent">#E9BF78</item>
+  </style>
+</resources>
